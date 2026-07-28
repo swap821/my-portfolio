@@ -9,6 +9,7 @@ import SectionDivider from './components/SectionDivider';
 
 // Content Components
 import Hero from './components/Hero';
+import FlagshipGagos from './components/FlagshipGagos';
 import Skills from './components/Skills';
 import ProjectSlider from './components/ProjectSlider';
 import About from './components/About';
@@ -474,6 +475,9 @@ function App() {
         }}
       >
         <div id="hero"><Hero /></div>
+
+        {/* Flagship GAGOS Showcase */}
+        <FlagshipGagos />
 
         <SectionDivider variant="dots" />
 

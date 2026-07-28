@@ -41,6 +41,8 @@ export const techIcons = {
   Lenis: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-3.5 h-3.5 text-[#00E5FF]"><path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>,
   FastAPI: <svg viewBox="0 0 24 24" fill="currentColor" className="w-3.5 h-3.5 text-[#059669]"><path d="M12 0C5.37 0 0 5.37 0 12s5.37 12 12 12 12-5.37 12-12S18.63 0 12 0zm-1 18h-2v-6H6l6-8v6h3l-6 8z"/></svg>,
   "Magic UI": <svg viewBox="0 0 24 24" fill="currentColor" className="w-3.5 h-3.5 text-[#A855F7]"><path d="M12 2L9.5 9.5 2 12l7.5 2.5L12 22l2.5-7.5L22 12l-7.5-2.5z"/></svg>,
+  "Three.js": <svg viewBox="0 0 24 24" fill="currentColor" className="w-3.5 h-3.5 text-[#FFFFFF]"><path d="M12 2L2 22h20L12 2zm0 4.5l6.5 13H5.5L12 6.5z"/></svg>,
+  "React Three Fiber": <svg viewBox="0 0 24 24" fill="currentColor" className="w-3.5 h-3.5 text-[#61DAFB]"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5v-2L12 20 2 15v2z"/></svg>,
   Default: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-3.5 h-3.5 text-gray-400"><path strokeLinecap="round" strokeLinejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
 };
 
@@ -58,6 +60,7 @@ export const techColors = {
   Matplotlib: "#11557C", "Deep Learning": "#7C3AED", Recharts: "#22B5BF",
   "Sentiment Analysis": "#14B8A6", "TF-IDF": "#6366F1",
   "Framer Motion": "#E15156", Lenis: "#00E5FF", FastAPI: "#059669", "Magic UI": "#A855F7",
+  "Three.js": "#FFFFFF", "React Three Fiber": "#00D8FF",
   Default: "#9CA3AF"
 };
 
