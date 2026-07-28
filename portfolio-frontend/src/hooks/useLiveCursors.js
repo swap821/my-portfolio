@@ -1,17 +1,16 @@
 import { useEffect, useState, useRef } from 'react';
-import { io } from 'socket.io-client';
-
-const SOCKET_URL = 'http://localhost:4000';
+import { socket } from '../socket';
 
 export const useLiveCursors = () => {
-  const socketRef = useRef(null);
+  const socketRef = useRef(socket);
   const [activeUsers, setActiveUsers] = useState({});
   const [reactions, setReactions] = useState([]);
-  const [localCursor, setLocalCursor] = useState(null); 
 
   useEffect(() => {
-    const socket = io(SOCKET_URL);
-    socketRef.current = socket;
+    // If not connected yet, connect it
+    if (!socket.connected) {
+      socket.connect();
+    }
 
     socket.on('users-update', (users) => {
       const others = { ...users };
@@ -38,30 +37,29 @@ export const useLiveCursors = () => {
         y: e.clientY / window.innerHeight,
       };
 
-      setLocalCursor(position); // Instant local update
-
       const now = Date.now();
       if (now - lastEmitTime > throttleDelay) {
-        if (socketRef.current) {
-          socketRef.current.emit('cursor-move', position);
+        if (socket.connected) {
+          socket.emit('cursor-move', position);
           lastEmitTime = now;
         }
       }
     };
 
-    window.addEventListener('mousemove', handleMouseMove);
+    window.addEventListener('mousemove', handleMouseMove, { passive: true });
 
     return () => {
       window.removeEventListener('mousemove', handleMouseMove);
-      socket.disconnect(); 
+      socket.off('users-update');
+      socket.off('receive-reaction');
     };
   }, []);
 
   const sendReaction = (emoji, x, y) => {
-    if (socketRef.current) {
-      socketRef.current.emit('send-reaction', { emoji, x, y });
+    if (socket.connected) {
+      socket.emit('send-reaction', { emoji, x, y });
     }
   };
 
-  return { socket: socketRef, activeUsers, reactions, sendReaction, localCursor };
+  return { socket: socketRef, activeUsers, reactions, sendReaction };
 };

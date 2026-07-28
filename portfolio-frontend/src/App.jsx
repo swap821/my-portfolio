@@ -1,6 +1,11 @@
+import { useRef, useEffect, useState } from 'react';
 import { useLiveCursors } from './hooks/useLiveCursors';
+import { useLenisSmoothScroll } from './hooks/useLenisSmoothScroll';
+import { AnimatePresence, motion } from 'framer-motion';
 import Background3D from './components/Background3D';
 import Navbar from './components/Navbar';
+import Preloader from './components/Preloader';
+import SectionDivider from './components/SectionDivider';
 
 // Content Components
 import Hero from './components/Hero';
@@ -9,10 +14,15 @@ import ProjectSlider from './components/ProjectSlider';
 import About from './components/About';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import StatsCounter from './components/StatsCounter';
 
 // Floating Global Widgets
 import Chatbot from './components/Chatbot';
 import GlobalReactions from './components/GlobalReactions';
+
+// Scroll Effects
+import ScrollMarquee from './components/ScrollMarquee';
+import FloatingShapes from './components/FloatingShapes';
 
 /* ─────────────────────────────────────────────────────────────────
    Global CSS — all design tokens live here.
@@ -32,7 +42,7 @@ const GLOBAL_STYLES = `
     --ink-3 : #565a70;
 
     /* Surface scale — deeper, richer blacks */
-    --surf-0 : #06070a;
+    --surf-0 : #030014;
     --surf-1 : #0a0b10;
     --surf-2 : #10121a;
     --surf-3 : #181a24;
@@ -119,10 +129,16 @@ const GLOBAL_STYLES = `
     backdrop-filter: blur(6px) saturate(1.2);
     -webkit-backdrop-filter: blur(6px) saturate(1.2);
     transform: translate(-50%, -50%);
-    transition: left 120ms var(--ease-out), top 120ms var(--ease-out), width 200ms var(--ease-spring), height 200ms var(--ease-spring);
+    transition: left 120ms var(--ease-out), top 120ms var(--ease-out), width 200ms var(--ease-spring), height 200ms var(--ease-spring), background 200ms var(--ease-out);
     will-change: left, top;
     display: none;
     box-shadow: 0 0 20px rgba(107,159,255,0.08), inset 0 0 8px rgba(107,159,255,0.04);
+  }
+  .app-cursor-ring.grow {
+    width: 64px;
+    height: 64px;
+    background: rgba(107,159,255,0.15);
+    border-color: rgba(107,159,255,0.6);
   }
   @media (min-width: 768px) { .app-cursor-ring { display: block; } }
 
@@ -281,6 +297,47 @@ const GLOBAL_STYLES = `
     pointer-events: none;
     background: radial-gradient(ellipse at 50% 38%, transparent 55%, rgba(6,7,10,0.55) 100%);
   }
+
+  /* ── Section gradient transitions ── */
+  .section-gradient {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 200px;
+    pointer-events: none;
+    z-index: 5;
+  }
+  .section-gradient-blue {
+    background: linear-gradient(to bottom, transparent, rgba(30,60,120,0.04) 50%, transparent);
+  }
+  .section-gradient-purple {
+    background: linear-gradient(to bottom, transparent, rgba(80,50,120,0.04) 50%, transparent);
+  }
+  .section-gradient-warm {
+    background: linear-gradient(to bottom, transparent, rgba(60,40,30,0.03) 50%, transparent);
+  }
+
+  /* ── Vertical section scroll indicator ── */
+  .section-scroll-indicator {
+    position: fixed;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 2px;
+    height: 80px;
+    background: rgba(255,255,255,0.06);
+    border-radius: var(--r-full);
+    z-index: 50;
+    overflow: hidden;
+  }
+  .section-scroll-fill {
+    width: 100%;
+    background: linear-gradient(to bottom, var(--a-400), var(--b-400));
+    border-radius: var(--r-full);
+    will-change: height;
+    transition: height 100ms linear;
+  }
+  @media (max-width: 767px) { .section-scroll-indicator { display: none; } }
 `;
 
 /* Inject once */
@@ -295,7 +352,59 @@ if (typeof document !== 'undefined' && !document.getElementById('__portfolio-glo
    App
 ───────────────────────────────────────────────────────────────── */
 function App() {
-  const { activeUsers, localCursor } = useLiveCursors();
+  useLenisSmoothScroll();
+  const { activeUsers } = useLiveCursors();
+  const cursorRingRef = useRef(null);
+  const cursorDotRef = useRef(null);
+  const [isLoaded, setIsLoaded] = useState(false);
+
+  useEffect(() => {
+    const handleMouseMove = (e) => {
+      if (cursorRingRef.current && cursorDotRef.current) {
+        cursorRingRef.current.style.left = `${e.clientX}px`;
+        cursorRingRef.current.style.top = `${e.clientY}px`;
+        cursorDotRef.current.style.left = `${e.clientX}px`;
+        cursorDotRef.current.style.top = `${e.clientY}px`;
+
+        const isInteractive = e.target.closest('a, button, [data-cursor="grow"]');
+        if (isInteractive) {
+          cursorRingRef.current.classList.add('grow');
+        } else {
+          cursorRingRef.current.classList.remove('grow');
+        }
+      }
+    };
+
+    window.addEventListener('mousemove', handleMouseMove, { passive: true });
+    return () => window.removeEventListener('mousemove', handleMouseMove);
+  }, []);
+
+  // Section scroll progress indicator
+  const scrollFillRef = useRef(null);
+  useEffect(() => {
+    const sections = ['hero', 'skills', 'projects', 'about', 'contact'];
+    const handleScroll = () => {
+      if (!scrollFillRef.current) return;
+      const scrollY = window.scrollY;
+      const viewportH = window.innerHeight;
+
+      for (let i = sections.length - 1; i >= 0; i--) {
+        const el = document.getElementById(sections[i]);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        const top = rect.top + scrollY;
+        const height = el.offsetHeight;
+        if (scrollY >= top - viewportH * 0.3) {
+          const progress = Math.min(1, Math.max(0, (scrollY - top + viewportH * 0.3) / height));
+          scrollFillRef.current.style.height = `${progress * 100}%`;
+          break;
+        }
+      }
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   return (
     <div
@@ -309,35 +418,34 @@ function App() {
       }}
     >
 
+      {/* Preloader */}
+      <Preloader onComplete={() => setIsLoaded(true)} />
+
       {/* ── Atmosphere: grain + vignette ── */}
       <div className="app-noise"    aria-hidden="true" />
       <div className="app-vignette" aria-hidden="true" />
 
-      {/* LAYER 0: 3D Background */}
+      {/* LAYER 0: 3D Background & Scroll Effects */}
       <Background3D />
+      <ScrollMarquee text="CREATIVE DEVELOPER • FRONTEND ENGINEER • " />
+      <FloatingShapes />
 
       {/* LAYER 1: Navigation */}
-      <Navbar />
+      <AnimatePresence>
+        {isLoaded && (
+          <motion.div
+            initial={{ y: -80, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <Navbar />
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* LAYER 2.1: Local cursor */}
-      {localCursor && (
-        <>
-          <div
-            className="app-cursor-ring"
-            style={{
-              left: `${localCursor.x * 100}vw`,
-              top:  `${localCursor.y * 100}vh`,
-            }}
-          />
-          <div
-            className="app-cursor-dot"
-            style={{
-              left: `${localCursor.x * 100}vw`,
-              top:  `${localCursor.y * 100}vh`,
-            }}
-          />
-        </>
-      )}
+      <div className="app-cursor-ring" ref={cursorRingRef} />
+      <div className="app-cursor-dot" ref={cursorDotRef} />
 
       {/* LAYER 2.2: Networked guest cursors */}
       {Object.entries(activeUsers).map(([id, user]) => (
@@ -366,33 +474,112 @@ function App() {
         }}
       >
         <div id="hero"><Hero /></div>
-        <div id="skills"><Skills /></div>
+
+        <SectionDivider variant="dots" />
+
+        <div id="skills" className="relative">
+          <Skills />
+          <div className="section-gradient section-gradient-blue" style={{ bottom: '-100px' }} aria-hidden="true" />
+        </div>
+
+        {/* Stats */}
+        <StatsCounter />
+
+        <SectionDivider variant="line" />
 
         {/* Projects */}
-        <div id="projects" className="app-projects-section">
+        <div id="projects" className="app-projects-section relative">
 
           <div className="app-projects-glow" aria-hidden="true" />
 
-          <div className="app-eyebrow">
-            <span className="app-eyebrow-line" />
-            <span className="app-eyebrow-text">Selected work</span>
-            <span className="app-eyebrow-line" />
-          </div>
+          <motion.div
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="app-eyebrow"
+          >
+            <motion.span 
+              initial={{ scaleX: 0 }}
+              whileInView={{ scaleX: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+              className="app-eyebrow-line origin-right" 
+            />
+            <motion.span 
+              initial={{ opacity: 0, y: 10 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.3 }}
+              className="app-eyebrow-text"
+            >
+              Selected work
+            </motion.span>
+            <motion.span 
+              initial={{ scaleX: 0 }}
+              whileInView={{ scaleX: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+              className="app-eyebrow-line origin-left" 
+            />
+          </motion.div>
 
           <h2 className="app-projects-title">
-            Featured <em>Projects</em>
+            {'Featured '.split('').map((char, i) => (
+              <motion.span
+                key={`f-${i}`}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: 0.4 + i * 0.04, ease: [0.16, 1, 0.3, 1] }}
+                style={{ display: 'inline-block' }}
+              >
+                {char === ' ' ? '\u00A0' : char}
+              </motion.span>
+            ))}
+            <em>
+              {'Projects'.split('').map((char, i) => (
+                <motion.span
+                  key={`p-${i}`}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: 0.7 + i * 0.04, ease: [0.16, 1, 0.3, 1] }}
+                  style={{ display: 'inline-block' }}
+                >
+                  {char}
+                </motion.span>
+              ))}
+            </em>
           </h2>
 
-          <p className="app-projects-subtitle">
+          <motion.p 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 1.1, ease: [0.16, 1, 0.3, 1] }}
+            className="app-projects-subtitle"
+          >
             Swipe through some of my favorite recent builds, featuring modern
             web architectures and real-time integrations.
-          </p>
+          </motion.p>
 
           <ProjectSlider />
         </div>
 
-        <div id="about"><About /></div>
-        <div id="contact"><Contact /></div>
+        <SectionDivider variant="dots" />
+
+        <div id="about" className="relative">
+          <div className="section-gradient section-gradient-purple" style={{ top: '-100px' }} aria-hidden="true" />
+          <About />
+        </div>
+
+        <SectionDivider variant="line" />
+
+        <div id="contact" className="relative">
+          <div className="section-gradient section-gradient-warm" style={{ top: '-100px' }} aria-hidden="true" />
+          <Contact />
+        </div>
       </main>
 
       {/* LAYER 4: Footer */}
@@ -401,6 +588,11 @@ function App() {
       {/* LAYER 5: Floating widgets */}
       <Chatbot />
       <GlobalReactions />
+
+      {/* LAYER 6: Section scroll progress */}
+      <div className="section-scroll-indicator" aria-hidden="true">
+        <div className="section-scroll-fill" ref={scrollFillRef} />
+      </div>
 
     </div>
   );

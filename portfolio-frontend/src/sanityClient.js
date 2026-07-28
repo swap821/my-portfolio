@@ -1,13 +1,8 @@
 import { createClient } from '@sanity/client';
-import imageUrlBuilder from '@sanity/image-url';
 
-export const client = createClient({
-  projectId: 'y8ooeznz', // 🛑 We will find this in a second!
-  dataset: 'production',
-  useCdn: true, // Use CDN for fast caching
-  apiVersion: '2024-05-01', // Use today's date
+export const sanityClient = createClient({
+  projectId: import.meta.env.VITE_SANITY_PROJECT_ID || 'dummy_project_id',
+  dataset: import.meta.env.VITE_SANITY_DATASET || 'production',
+  useCdn: true,
+  apiVersion: '2024-01-01',
 });
-
-// Helper function to easily render Sanity images
-const builder = imageUrlBuilder(client);
-export const urlFor = (source) => builder.image(source);

@@ -3,52 +3,84 @@ import express from 'express';
 import http from 'http';
 import { Server } from 'socket.io';
 import cors from 'cors';
+import dotenv from 'dotenv';
+import mongoose from 'mongoose';
+import Reaction from './models/Reaction.js';
+
+dotenv.config();
 
 const app = express();
-
-// SECURITY FIX: Restrict CORS to your Vercel domain only
-// For local dev, add: origin: ['https://swapnil-kumar-portfolio016.vercel.app', 'http://localhost:5173']
-const ALLOWED_ORIGINS = [
-  'https://swapnil-kumar-portfolio016.vercel.app',
-  'https://swapnil-kumar-portfolio.vercel.app',
-  // Add localhost for development
-  'http://localhost:5173',
-  'http://localhost:3000'
-];
-
-app.use(cors({
-  origin: function(origin, callback) {
-    // Allow requests with no origin (mobile apps, curl, etc.)
-    if (!origin) return callback(null, true);
-    if (ALLOWED_ORIGINS.indexOf(origin) === -1) {
-      return callback(new Error('CORS policy: Origin not allowed'), false);
-    }
-    return callback(null, true);
-  },
-  methods: ['GET', 'POST'],
-  credentials: true
-}));
+app.use(cors());
+app.use(express.json());
 
 const server = http.createServer(app);
 
 // Initialize Socket.io with CORS allowed
 const io = new Server(server, {
   cors: {
-    origin: ALLOWED_ORIGINS,
+    origin: '*',
     methods: ['GET', 'POST'],
-    credentials: true
-  }
+  },
 });
+
+// MongoDB Connection (optional with graceful fallback)
+let isMongoConnected = false;
+const MONGO_URI = process.env.MONGO_URI;
+
+if (MONGO_URI) {
+  mongoose
+    .connect(MONGO_URI)
+    .then(() => {
+      isMongoConnected = true;
+      console.log('✅ Connected to MongoDB Atlas');
+    })
+    .catch((err) => {
+      console.warn('⚠️ MongoDB connection error, running in memory-fallback mode:', err.message);
+    });
+} else {
+  console.log('ℹ️ No MONGO_URI provided in .env, running in in-memory mode');
+}
 
 // Store active users globally
 const activeUsers = {};
 
-io.on('connection', (socket) => {
+// In-memory fallback object for reaction counts
+let reactionCounts = { '🚀': 0, '💡': 0, '⚡': 0, '☕': 0 };
+
+// Helper to fetch counts from DB or Memory
+async function getReactionCountsArray() {
+  if (isMongoConnected) {
+    try {
+      const docs = await Reaction.find({});
+      const dbCounts = { '🚀': 0, '💡': 0, '⚡': 0, '☕': 0 };
+      docs.forEach((doc) => {
+        dbCounts[doc.emoji] = doc.count;
+      });
+      return Object.keys(dbCounts).map((emoji) => ({
+        emoji,
+        count: dbCounts[emoji],
+      }));
+    } catch (e) {
+      console.error('Error reading from DB:', e);
+    }
+  }
+
+  return Object.keys(reactionCounts).map((emoji) => ({
+    emoji,
+    count: reactionCounts[emoji],
+  }));
+}
+
+io.on('connection', async (socket) => {
   console.log(`New recruiter/visitor connected: ${socket.id}`);
 
   // Assign random starting position and color
   activeUsers[socket.id] = { x: 0, y: 0, color: generateRandomColor() };
   io.emit('users-update', activeUsers);
+
+  // Emit initial counts to the newly connected user
+  const initialCountsArray = await getReactionCountsArray();
+  socket.emit('initial-counts', initialCountsArray);
 
   // Listen for cursor movements
   socket.on('cursor-move', (position) => {
@@ -59,13 +91,35 @@ io.on('connection', (socket) => {
   });
 
   // Listen for global reactions
-  socket.on('send-reaction', (reactionData) => {
-    console.log("SERVER RECEIVED REACTION:", reactionData.emoji);
+  socket.on('send-reaction', async (reactionData) => {
+    const { emoji } = reactionData;
+    console.log('SERVER RECEIVED REACTION:', emoji);
+
+    // Increment in DB if connected
+    if (isMongoConnected && emoji) {
+      try {
+        await Reaction.findOneAndUpdate(
+          { emoji },
+          { $inc: { count: 1 } },
+          { upsert: true, new: true }
+        );
+      } catch (err) {
+        console.error('Error saving reaction to DB:', err);
+      }
+    }
+
+    // Always update in-memory cache as well
+    if (reactionCounts[emoji] !== undefined) {
+      reactionCounts[emoji]++;
+    } else {
+      reactionCounts[emoji] = 1;
+    }
+
     io.emit('receive-reaction', {
-      id: Date.now() + Math.random(), 
-      emoji: reactionData.emoji,
+      id: Date.now() + Math.random(),
+      emoji,
       x: reactionData.x,
-      y: reactionData.y
+      y: reactionData.y,
     });
   });
 
