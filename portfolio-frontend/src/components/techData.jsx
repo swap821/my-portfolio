@@ -43,6 +43,8 @@ export const techIcons = {
   "Magic UI": <svg viewBox="0 0 24 24" fill="currentColor" className="w-3.5 h-3.5 text-[#A855F7]"><path d="M12 2L9.5 9.5 2 12l7.5 2.5L12 22l2.5-7.5L22 12l-7.5-2.5z"/></svg>,
   "Three.js": <svg viewBox="0 0 24 24" fill="currentColor" className="w-3.5 h-3.5 text-[#FFFFFF]"><path d="M12 2L2 22h20L12 2zm0 4.5l6.5 13H5.5L12 6.5z"/></svg>,
   "React Three Fiber": <svg viewBox="0 0 24 24" fill="currentColor" className="w-3.5 h-3.5 text-[#61DAFB]"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5v-2L12 20 2 15v2z"/></svg>,
+  Docker: <svg viewBox="0 0 24 24" fill="currentColor" className="w-3.5 h-3.5 text-[#2496ED]"><path d="M13.98 18.17l-3.3-1.07.67-2.09 3.29 1.07-.66 2.09zM4.6 15.11l-3.3-1.07.67-2.09 3.3 1.07-.67 2.09zm3.12-1.02L4.43 13.02l.67-2.09 3.29 1.07-.67 2.09zm3.13-1.02l-3.29-1.07.66-2.09 3.3 1.07-.67 2.09zM4.09 11.23l-3.3-1.07.67-2.09 3.29 1.07-.66 2.09zm3.13-1.02L3.92 9.14l.67-2.09 3.3 1.07-.67 2.09zm3.12-1.02L7.05 8.12l.67-2.09 3.29 1.07-.66 2.09zm2.46-3.79l-3.3-1.07.67-2.09 3.3 1.07-.67 2.09zm-8.87.64l-3.3-1.07.66-2.09 3.3 1.07-.66 2.09zm3.13-1.02L3.79 4.02l.67-2.09 3.29 1.07-.66 2.09zm4.73 12.01c-.08-.23-.1-.48-.05-.71l3.52-16.71c.07-.35.41-.58.76-.51.35.07.58.41.51.76L20 18.25c-.26 1.27-.85 2.45-1.74 3.34-1.2 1.19-2.82 1.87-4.5 1.89h-.1c-1.87-.02-3.66-.78-4.99-2.11-.9-.9-1.54-2.07-1.86-3.36l-.03-.13c-.04-.15.01-.32.12-.44.11-.12.27-.16.43-.13l15.65 5.08c.17.06.29.21.31.39.02.18-.08.35-.25.41l-2.01.65c-.17.06-.35 0-.46-.14l-1.02-1.41c-.09-.13-.25-.19-.41-.16l-3.41 1.11c-.16.05-.33-.02-.42-.16l-1.4-2.12c-.09-.14-.07-.32.04-.44l2.19-2.29c.12-.12.3-.13.44-.04l2.36 1.55c.14.09.32.07.44-.06l1.24-1.35c.1-.11.13-.28.07-.42l-5.65-15.62v-.01z"/></svg>,
+  Ollama: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-3.5 h-3.5 text-gray-100"><circle cx="12" cy="12" r="10" strokeDasharray="4 4" /><circle cx="12" cy="12" r="6" /><circle cx="12" cy="12" r="2" /></svg>,
   Default: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-3.5 h-3.5 text-gray-400"><path strokeLinecap="round" strokeLinejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
 };
 
@@ -61,6 +63,7 @@ export const techColors = {
   "Sentiment Analysis": "#14B8A6", "TF-IDF": "#6366F1",
   "Framer Motion": "#E15156", Lenis: "#00E5FF", FastAPI: "#059669", "Magic UI": "#A855F7",
   "Three.js": "#FFFFFF", "React Three Fiber": "#00D8FF",
+  Docker: "#2496ED", Ollama: "#FFFFFF",
   Default: "#9CA3AF"
 };
 
@@ -105,6 +108,14 @@ const iconDefinitions = {
   Recharts: { viewBox: "0 0 24 24", fill: "currentColor", paths: [<path key="p1" d="M3 3v18h18V3H3zm16 16H5V5h14v14zM7 12h2v5H7v-5zm4-3h2v8h-2V9zm4-2h2v10h-2V7z"/>] },
   "Sentiment Analysis": { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 2, paths: [<path key="p1" strokeLinecap="round" strokeLinejoin="round" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>] },
   "TF-IDF": { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 2, paths: [<path key="p1" strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h10M4 18h16"/>] },
+  "Framer Motion": { viewBox: "0 0 24 24", fill: "currentColor", paths: [<path key="p1" d="M4 0h16v8h-8zM4 8h8l8 8H4zM4 16h8v8z"/>] },
+  Lenis: { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 2, paths: [<path key="p1" strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>] },
+  FastAPI: { viewBox: "0 0 24 24", fill: "currentColor", paths: [<path key="p1" d="M12 0C5.37 0 0 5.37 0 12s5.37 12 12 12 12-5.37 12-12S18.63 0 12 0zm-1 18h-2v-6H6l6-8v6h3l-6 8z"/>] },
+  "Magic UI": { viewBox: "0 0 24 24", fill: "currentColor", paths: [<path key="p1" d="M12 2L9.5 9.5 2 12l7.5 2.5L12 22l2.5-7.5L22 12l-7.5-2.5z"/>] },
+  "Three.js": { viewBox: "0 0 24 24", fill: "currentColor", paths: [<path key="p1" d="M12 2L2 22h20L12 2zm0 4.5l6.5 13H5.5L12 6.5z"/>] },
+  "React Three Fiber": { viewBox: "0 0 24 24", fill: "currentColor", paths: [<path key="p1" d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5v-2L12 20 2 15v2z"/>] },
+  Docker: { viewBox: "0 0 24 24", fill: "currentColor", paths: [<path key="p1" d="M13.98 18.17l-3.3-1.07.67-2.09 3.29 1.07-.66 2.09zM4.6 15.11l-3.3-1.07.67-2.09 3.3 1.07-.67 2.09zm3.12-1.02L4.43 13.02l.67-2.09 3.29 1.07-.67 2.09zm3.13-1.02l-3.29-1.07.66-2.09 3.3 1.07-.67 2.09zM4.09 11.23l-3.3-1.07.67-2.09 3.29 1.07-.66 2.09zm3.13-1.02L3.92 9.14l.67-2.09 3.3 1.07-.67 2.09zm3.12-1.02L7.05 8.12l.67-2.09 3.29 1.07-.66 2.09zm2.46-3.79l-3.3-1.07.67-2.09 3.3 1.07-.67 2.09zm-8.87.64l-3.3-1.07.66-2.09 3.3 1.07-.66 2.09zm3.13-1.02L3.79 4.02l.67-2.09 3.29 1.07-.66 2.09zm4.73 12.01c-.08-.23-.1-.48-.05-.71l3.52-16.71c.07-.35.41-.58.76-.51.35.07.58.41.51.76L20 18.25c-.26 1.27-.85 2.45-1.74 3.34-1.2 1.19-2.82 1.87-4.5 1.89h-.1c-1.87-.02-3.66-.78-4.99-2.11-.9-.9-1.54-2.07-1.86-3.36l-.03-.13c-.04-.15.01-.32.12-.44.11-.12.27-.16.43-.13l15.65 5.08c.17.06.29.21.31.39.02.18-.08.35-.25.41l-2.01.65c-.17.06-.35 0-.46-.14l-1.02-1.41c-.09-.13-.25-.19-.41-.16l-3.41 1.11c-.16.05-.33-.02-.42-.16l-1.4-2.12c-.09-.14-.07-.32.04-.44l2.19-2.29c.12-.12.3-.13.44-.04l2.36 1.55c.14.09.32.07.44-.06l1.24-1.35c.1-.11.13-.28.07-.42l-5.65-15.62v-.01z"/>] },
+  Ollama: { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 2, paths: [<circle key="c1" cx="12" cy="12" r="10" strokeDasharray="4 4" />,<circle key="c2" cx="12" cy="12" r="6" />,<circle key="c3" cx="12" cy="12" r="2" />] },
   Default: { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 2, paths: [<path key="p1" strokeLinecap="round" strokeLinejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>] },
 };
 

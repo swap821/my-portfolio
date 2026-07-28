@@ -476,15 +476,19 @@ function App() {
       >
         <div id="hero"><Hero /></div>
 
-        {/* Flagship GAGOS Showcase */}
-        <FlagshipGagos />
-
         <SectionDivider variant="dots" />
 
         <div id="skills" className="relative">
           <Skills />
           <div className="section-gradient section-gradient-blue" style={{ bottom: '-100px' }} aria-hidden="true" />
         </div>
+
+        <SectionDivider variant="line" />
+
+        {/* Flagship GAGOS Showcase */}
+        <FlagshipGagos />
+
+        <SectionDivider variant="dots" />
 
         {/* Stats */}
         <StatsCounter />

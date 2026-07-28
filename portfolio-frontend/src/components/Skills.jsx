@@ -8,6 +8,7 @@ const defaultSkillsData = [
     category: 'Frontend & UI/UX Motion',
     items: [
       { name: 'React.js', iconKey: 'React', usage: 'Engineered complex UIs and scalable component architectures.', projects: [{ name: 'DevStore', targetIndex: 4 }, { name: 'Live Chat', targetIndex: 6 }] },
+      { name: 'Three.js & R3F', iconKey: 'Three.js', usage: 'Built interactive 3D organisms and living frontends.', projects: [{ name: 'GAGOS (AI-Editor)', targetIndex: 'flagship' }] },
       { name: 'Framer Motion', iconKey: 'Framer Motion', usage: 'Implemented spring physics, staggered entry reveals, and card motion animations.', projects: [{ name: 'Face Emotion Detector', targetIndex: 1 }, { name: 'Live Chat', targetIndex: 6 }] },
       { name: 'Lenis Smooth Scroll', iconKey: 'Lenis', usage: 'Integrated smooth physics-based momentum scrolling across web applications.', projects: [{ name: 'Crypto Tracker', targetIndex: 5 }] },
       { name: 'Magic UI & Tailwind', iconKey: 'Magic UI', usage: 'Designed Bento Grids, particle canvases, and glassmorphic dashboards.', projects: [{ name: 'AI Career Assistant', targetIndex: 0 }] },
@@ -15,21 +16,25 @@ const defaultSkillsData = [
     ],
   },
   {
-    category: 'Backend & ML Architecture',
+    category: 'Backend & Systems Architecture',
     items: [
-      { name: 'Python Async (FastAPI/Flask)', iconKey: 'FastAPI', usage: 'Offloaded ML model inferences to ThreadPoolExecutor and asyncio.to_thread to prevent event-loop freezing.', projects: [{ name: 'Face Emotion Detector', targetIndex: 1 }, { name: 'ML Student Predictor', targetIndex: 2 }] },
+      { name: 'Python Async (FastAPI/Flask)', iconKey: 'FastAPI', usage: 'Offloaded ML inferences and built high-performance API gateways.', projects: [{ name: 'GAGOS (AI-Editor)', targetIndex: 'flagship' }, { name: 'ML Student Predictor', targetIndex: 2 }] },
       { name: 'Node.js & Express', iconKey: 'Node.js', usage: 'Built scalable backend event loops, REST endpoints, and decoupled API architectures.', projects: [{ name: 'DevStore', targetIndex: 4 }, { name: 'Kanban Board', targetIndex: 7 }] },
+      { name: 'Docker & Sandboxing', iconKey: 'Docker', usage: 'Architected isolated execution sandboxes and staged workspace environments.', projects: [{ name: 'GAGOS (AI-Editor)', targetIndex: 'flagship' }] },
       { name: 'WebSockets & Socket.io', iconKey: 'Socket.io', usage: 'Enabled sub-second bi-directional messaging and event broadcasting.', projects: [{ name: 'Live Chat', targetIndex: 6 }] },
-      { name: 'Machine Learning Pipelines', iconKey: 'Python', usage: 'Built TensorFlow CNNs and Scikit-Learn prediction pipelines with clean API abstractions.', projects: [{ name: 'ML Student Predictor', targetIndex: 2 }, { name: 'Sentiment Analysis', targetIndex: 3 }] },
+      { name: 'Ollama & Local LLMs', iconKey: 'Ollama', usage: 'Deployed local clerk models for sovereign constitutional intelligence.', projects: [{ name: 'GAGOS (AI-Editor)', targetIndex: 'flagship' }] },
+      { name: 'Frontier Models (Gemini)', iconKey: 'Gemini AI', usage: 'Integrated cloud intelligence for complex reasoning and AI pipelines.', projects: [{ name: 'AI Career Assistant', targetIndex: 0 }, { name: 'GAGOS (AI-Editor)', targetIndex: 'flagship' }] },
     ],
   },
   {
-    category: 'Cloud, Database & DevOps',
+    category: 'ML, Database & Cloud DevOps',
     items: [
+      { name: 'TensorFlow & CNNs', iconKey: 'TensorFlow', usage: 'Trained and deployed deep learning vision models for facial recognition.', projects: [{ name: 'Face Emotion Detector', targetIndex: 1 }] },
+      { name: 'Scikit-Learn & XGBoost', iconKey: 'Scikit-learn', usage: 'Engineered predictive pipelines with robust data preprocessing.', projects: [{ name: 'ML Student Predictor', targetIndex: 2 }, { name: 'Sentiment Analysis', targetIndex: 3 }] },
+      { name: 'NLP (NLTK/spaCy) & OpenCV', iconKey: 'spaCy', usage: 'Processed textual data and implemented real-time computer vision cascades.', projects: [{ name: 'Sentiment Analysis', targetIndex: 3 }, { name: 'Face Emotion Detector', targetIndex: 1 }] },
       { name: 'MongoDB', iconKey: 'MongoDB', usage: 'Designed NoSQL schemas and complex aggregation pipelines.', projects: [{ name: 'DevStore', targetIndex: 4 }, { name: 'Kanban Board', targetIndex: 7 }] },
-      { name: 'Vercel & Render CI/CD', iconKey: 'Default', usage: 'Configured SPA routing rewrites and automated deployment pipelines.', projects: [{ name: 'All 8 Projects', targetIndex: 0 }] },
       { name: 'Stripe Integration', iconKey: 'Stripe', usage: 'Engineered secure payment gateways and real-time webhook listeners.', projects: [{ name: 'DevStore', targetIndex: 4 }] },
-      { name: 'Git & GitHub Workflows', iconKey: 'Default', usage: 'Maintained strict version control, branch releases, and repo documentation.', projects: [{ name: 'All 8 Projects', targetIndex: 0 }] },
+      { name: 'Vercel, Render & Git', iconKey: 'Default', usage: 'Configured automated CI/CD deployment pipelines and repo management.', projects: [{ name: 'All Repos', targetIndex: 'all' }] },
     ],
   }
 ];
@@ -81,6 +86,22 @@ const Skills = () => {
   const handleProjectClick = (e, targetIndex) => {
     e.preventDefault();
     e.stopPropagation(); // Stops the tap from closing the mobile menu
+    
+    if (targetIndex === 'flagship') {
+      const flagshipSection = document.getElementById('flagship');
+      if (flagshipSection) {
+        flagshipSection.scrollIntoView({ behavior: 'smooth' });
+      }
+      return;
+    }
+
+    if (targetIndex === 'all') {
+      const projectsSection = document.getElementById('projects');
+      if (projectsSection) {
+        projectsSection.scrollIntoView({ behavior: 'smooth' });
+      }
+      return;
+    }
     
     const sliderSection = document.getElementById('projects-slider');
     if (sliderSection) {
