@@ -173,9 +173,14 @@ const Skills = () => {
                     <motion.li 
                       variants={itemVariants}
                       key={skillIndex} 
-                      // NEW: Added onClick for mobile expansion
-                      onClick={() => handleSkillTap(uniqueId)}
-                      className="group/item relative flex flex-col md:flex-row md:items-center gap-2 md:gap-4 cursor-pointer md:cursor-none hover:z-50"
+                      onClick={(e) => {
+                        handleSkillTap(uniqueId);
+                        // On desktop, if skill has associated projects, scroll to the first one on direct click
+                        if (skill.projects && skill.projects.length > 0 && window.innerWidth >= 768) {
+                          handleProjectClick(e, skill.projects[0].targetIndex);
+                        }
+                      }}
+                      className="group/item relative flex flex-col md:flex-row md:items-center gap-2 md:gap-4 cursor-pointer hover:z-50"
                     >
                       <div className="flex items-center gap-4">
                         <div 
