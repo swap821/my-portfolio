@@ -39,10 +39,9 @@ const SCENE_UNIFORMS = createCognitionUniforms();
 function UniformMaster() {
   const waveScheduleRef = useRef({ nextAt: 0, slotIndex: 0 });
 
-  useFrame(({ clock }, delta) => {
+  useFrame(({ clock }) => {
     const t = clock.elapsedTime;
 
-    // Asymmetric systolic breath
     SCENE_UNIFORMS.uTime.value  = t;
     SCENE_UNIFORMS.uBreath.value = Math.max(0,
       Math.sin(t * 0.63) * 0.5 + 0.5 +
@@ -50,10 +49,8 @@ function UniformMaster() {
       Math.sin(t * 1.1)  * 0.04
     );
 
-    // Occasional burst
     SCENE_UNIFORMS.uBurst.value = Math.max(0, Math.sin(t * 0.18) * 0.35);
 
-    // Wave scheduler: fire a random thought-wave every 4-8 s (attracts idle mode)
     const ws = waveScheduleRef.current;
     if (t >= ws.nextAt) {
       const slot = ws.slotIndex % 3;
@@ -84,8 +81,8 @@ function CameraDrift() {
     const orbitRadius = 0.35;
 
     const targetX = Math.sin(orbitAngle) * orbitRadius + Math.sin(t * 0.16) * 0.24;
-    const targetY = 1.2 + Math.cos(t * 0.2) * 0.25;
-    const targetZ = 7.5 + Math.cos(orbitAngle) * orbitRadius;
+    const targetY = 0.8 + Math.cos(t * 0.2) * 0.18;
+    const targetZ = 6.8 + Math.cos(orbitAngle) * orbitRadius;
 
     camera.position.x = THREE.MathUtils.damp(camera.position.x, targetX, 1.8, delta);
     camera.position.y = THREE.MathUtils.damp(camera.position.y, targetY, 1.8, delta);
@@ -98,16 +95,19 @@ function CameraDrift() {
 // ---------------------------------------------------------------------------
 // Main exported canvas
 // ---------------------------------------------------------------------------
-export default function AuthenticSuperbrain() {
+export default function AuthenticSuperbrain({ isFixed = false, opacity = 1 }) {
+  const containerStyle = isFixed
+    ? 'fixed inset-0 pointer-events-none z-0 transition-opacity duration-1000'
+    : 'w-full h-full min-h-[460px] lg:min-h-[560px] relative';
+
   return (
-    <div className="w-full h-full min-h-[460px] lg:min-h-[560px] relative">
+    <div className={containerStyle} style={{ opacity }}>
       <Canvas
         camera={{ position: [0, 0.8, 6.2], fov: 42 }}
         gl={{ antialias: true, alpha: true, powerPreference: 'high-performance', toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1.4 }}
         dpr={[1, 2]}
         style={{ background: 'transparent' }}
       >
-        {/* Lights — boosted for Voronoi glow visibility */}
         <ambientLight intensity={0.35} />
         <pointLight position={[5, 7, 5]}    intensity={4}   color="#c084fc" />
         <pointLight position={[-5, -4, -4]} intensity={2}   color="#3b82f6" />
@@ -115,21 +115,13 @@ export default function AuthenticSuperbrain() {
         <pointLight position={[0, 8, 2]}    intensity={1.5} color="#e0f2fe" />
 
         <Suspense fallback={null}>
-          {/* Uniform master: writes once per frame, shared by all layers */}
           <UniformMaster />
           <CameraDrift />
 
-          {/* Layer 1: Knowledge glyph starfield voyaging past the camera */}
           <CosmicBackground />
-
-          {/* Layer 2: Accretion disk (the brain's stomach, inflow physics) */}
           <AccretionCore activity={0.85} />
-
-          {/* Layer 3: Real anatomical brain GLB with Voronoi GLSL cortex,
-              region vertex colors, casing shader, and CorticalSignals fireflies */}
           <BrainModel uniforms={SCENE_UNIFORMS} />
 
-          {/* Post-processing: bloom to push emissive regions over 1.0 into HDR glow */}
           <EffectComposer>
             <Bloom
               intensity={2.2}

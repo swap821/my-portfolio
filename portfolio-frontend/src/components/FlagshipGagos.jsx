@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
 import AuthenticSuperbrain from './gagos-organism/AuthenticSuperbrain';
 
 // ─── The Four Constitutional Separations (From README Thesis) ────────────
@@ -86,36 +86,29 @@ const MODULE_CARDS = [
   },
 ];
 
-// ─── Animated request lifecycle ───────────────────────────────────────────
-function ArchFlow() {
-  const [active, setActive] = useState(0);
-
-  useEffect(() => {
-    const timer = setInterval(() => setActive(p => (p + 1) % ARCH_NODES.length), 1600);
-    return () => clearInterval(timer);
-  }, []);
-
+// ─── Scroll-Linked Execution Trace Component ──────────────────────────────
+function ScrollArchFlow({ activeIndex }) {
   return (
     <div className="flex flex-col w-full relative" style={{ gap: 4 }}>
       {ARCH_NODES.map((node, i) => {
-        const isActive = active === i;
-        const isPast   = i < active;
+        const isActive = activeIndex === i;
+        const isPast   = i < activeIndex;
         return (
           <div key={node.id} className="flex items-start gap-3 group relative">
             {/* Spine Node */}
             <div className="flex flex-col items-center flex-shrink-0 w-6 pt-0.5">
               <motion.div
                 animate={{
-                  scale: isActive ? 1.25 : 1,
-                  boxShadow: isActive ? `0 0 16px ${node.color}ff` : '0 0 0px transparent',
-                  backgroundColor: isActive ? node.color : isPast ? 'rgba(255,255,255,0.08)' : 'rgba(255,255,255,0.02)',
-                  borderColor: isActive ? node.color : isPast ? 'rgba(255,255,255,0.2)' : 'rgba(255,255,255,0.06)',
+                  scale: isActive ? 1.3 : 1,
+                  boxShadow: isActive ? `0 0 18px ${node.color}ff` : '0 0 0px transparent',
+                  backgroundColor: isActive ? node.color : isPast ? 'rgba(255,255,255,0.1)' : 'rgba(255,255,255,0.02)',
+                  borderColor: isActive ? node.color : isPast ? 'rgba(255,255,255,0.25)' : 'rgba(255,255,255,0.06)',
                 }}
                 transition={{ duration: 0.3 }}
                 className="w-4 h-4 rounded-full border flex-shrink-0 flex items-center justify-center relative z-10"
               >
                 {isPast && !isActive && (
-                  <div className="w-1.5 h-1.5 rounded-full bg-white/40" />
+                  <div className="w-1.5 h-1.5 rounded-full bg-white/50" />
                 )}
                 {isActive && (
                   <motion.div
@@ -127,7 +120,7 @@ function ArchFlow() {
                 )}
               </motion.div>
               {i < ARCH_NODES.length - 1 && (
-                <div className="w-[1px] h-7 my-0.5 relative overflow-hidden bg-white/5">
+                <div className="w-[1px] h-8 my-0.5 relative overflow-hidden bg-white/5">
                   {(isActive || isPast) && (
                     <motion.div
                       className="absolute inset-0"
@@ -144,11 +137,11 @@ function ArchFlow() {
             {/* Label Block */}
             <motion.div
               className="flex-1 pb-1 transition-all duration-300"
-              animate={{ opacity: isActive ? 1 : isPast ? 0.6 : 0.25 }}
+              animate={{ opacity: isActive ? 1 : isPast ? 0.65 : 0.25 }}
             >
               <div className="flex items-center gap-2">
                 <span
-                  className="text-[11px] font-mono tracking-tight font-medium"
+                  className="text-[12px] font-mono tracking-tight font-medium"
                   style={{ color: isActive ? '#ffffff' : isPast ? '#94a3b8' : '#475569' }}
                 >
                   {node.label}
@@ -160,11 +153,11 @@ function ArchFlow() {
                     className="text-[8px] font-mono px-1.5 py-0.2 rounded border font-bold uppercase tracking-widest"
                     style={{ background: `${node.color}15`, color: node.color, borderColor: `${node.color}40` }}
                   >
-                    LIVE TRACE
+                    SCROLL TRACE
                   </motion.span>
                 )}
               </div>
-              <div className="text-[9px] font-mono text-slate-500 mt-0.5">{node.sub}</div>
+              <div className="text-[9.5px] font-mono text-slate-400 mt-0.5">{node.sub}</div>
             </motion.div>
           </div>
         );
@@ -185,14 +178,13 @@ function ModuleCard({ card, index, isActive, onToggle }) {
       className="relative cursor-pointer rounded-xl p-5 border transition-all duration-300 group overflow-hidden"
       style={{
         background: isActive
-          ? `radial-gradient(circle at top left, ${card.color}10, rgba(10, 15, 30, 0.85))`
-          : 'rgba(6, 11, 22, 0.6)',
-        borderColor: isActive ? `${card.color}50` : 'rgba(255, 255, 255, 0.05)',
-        boxShadow: isActive ? `0 0 30px ${card.color}15, inset 0 0 15px ${card.color}08` : 'none',
-        backdropFilter: 'blur(16px)',
+          ? `radial-gradient(circle at top left, ${card.color}15, rgba(8, 14, 28, 0.9))`
+          : 'rgba(6, 11, 22, 0.65)',
+        borderColor: isActive ? `${card.color}60` : 'rgba(255, 255, 255, 0.06)',
+        boxShadow: isActive ? `0 0 35px ${card.color}20, inset 0 0 18px ${card.color}10` : 'none',
+        backdropFilter: 'blur(20px)',
       }}
     >
-      {/* Top accent wire */}
       <div
         className="absolute top-0 left-0 right-0 h-[1px] transition-opacity duration-300"
         style={{
@@ -205,14 +197,14 @@ function ModuleCard({ card, index, isActive, onToggle }) {
         <span
           className="text-xs font-mono font-bold px-2 py-0.5 rounded border transition-colors duration-300"
           style={{
-            background: isActive ? `${card.color}20` : 'rgba(255, 255, 255, 0.03)',
+            background: isActive ? `${card.color}25` : 'rgba(255, 255, 255, 0.03)',
             color: isActive ? card.color : '#64748b',
-            borderColor: isActive ? `${card.color}40` : 'rgba(255, 255, 255, 0.06)',
+            borderColor: isActive ? `${card.color}50` : 'rgba(255, 255, 255, 0.06)',
           }}
         >
           {card.num}
         </span>
-        <span className="text-[9px] font-mono text-slate-500 bg-slate-950/80 px-2 py-0.5 rounded border border-slate-800/80">
+        <span className="text-[9.5px] font-mono text-slate-400 bg-slate-950/90 px-2 py-0.5 rounded border border-slate-800">
           {card.file}
         </span>
       </div>
@@ -230,13 +222,13 @@ function ModuleCard({ card, index, isActive, onToggle }) {
           initial={false}
           animate={{ height: 'auto', opacity: 1 }}
           className="text-[11px] font-mono leading-relaxed overflow-hidden"
-          style={{ color: isActive ? '#94a3b8' : '#64748b' }}
+          style={{ color: isActive ? '#cbd5e1' : '#64748b' }}
         >
           {isActive ? card.desc : `${card.desc.slice(0, 75)}...`}
         </motion.p>
       </AnimatePresence>
 
-      <div className="mt-4 flex items-center justify-between text-[9px] font-mono text-slate-600">
+      <div className="mt-4 flex items-center justify-between text-[9.5px] font-mono text-slate-500">
         <span>{isActive ? '[ COLLAPSE ]' : '[ EXPAND MODULE ]'}</span>
         <span className="transition-transform duration-300 group-hover:translate-x-1" style={{ color: card.color }}>
           →
@@ -246,203 +238,206 @@ function ModuleCard({ card, index, isActive, onToggle }) {
   );
 }
 
-// ─── Main Section ─────────────────────────────────────────────────────────
+// ─── Main 10/10 Scrollytelling Section Component ─────────────────────────
 export default function FlagshipGagos() {
+  const sectionRef = useRef(null);
   const [activeCard, setActiveCard] = useState(null);
+  const [traceIndex, setTraceIndex] = useState(0);
+  const [isInSection, setIsInSection] = useState(false);
+
+  // Track scroll position within the section
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start start', 'end end'],
+  });
+
+  // Calculate brain background opacity based on scroll progression
+  const brainOpacity = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [0.35, 0.65, 0.65, 0.2]);
+
+  useEffect(() => {
+    const unsubscribe = scrollYProgress.on('change', (latest) => {
+      // Map scroll progress (0.5 to 1.0) to trace nodes (0 to 7)
+      if (latest > 0.45) {
+        const index = Math.min(7, Math.floor(((latest - 0.45) / 0.5) * 8));
+        setTraceIndex(index);
+      } else {
+        setTraceIndex(0);
+      }
+    });
+    return () => unsubscribe();
+  }, [scrollYProgress]);
+
+  // Intersection observer to activate/deactivate background brain canvas
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsInSection(entry.isIntersecting);
+      },
+      { threshold: 0.05 }
+    );
+    if (sectionRef.current) observer.observe(sectionRef.current);
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <section
-      id="flagship"
-      className="relative py-32 px-4 max-w-[1400px] mx-auto z-20 overflow-hidden"
-    >
-      {/* Stealth Ambient Glows */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[450px] bg-purple-900/10 blur-[160px] rounded-full pointer-events-none" />
-      <div className="absolute bottom-1/3 right-10 w-[500px] h-[350px] bg-blue-950/20 blur-[140px] rounded-full pointer-events-none" />
+    <section id="flagship" ref={sectionRef} className="relative z-20 bg-slate-950 text-slate-100">
+      {/* ── 3D Brain Background (Freed from container) ───────────────── */}
+      {isInSection && (
+        <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+          <AuthenticSuperbrain isFixed={true} opacity={0.5} />
+          {/* Vignette Dark Mask overlay to preserve text legibility */}
+          <div className="absolute inset-0 bg-radial-vignette pointer-events-none bg-slate-950/60 backdrop-blur-[2px]" />
+        </div>
+      )}
 
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.8 }}
-        className="relative z-10"
-      >
-        {/* ── 1. Manifesto Hero ────────────────────────────── */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-16 border-b border-white/5 pb-12">
-          <div className="max-w-3xl">
-            <div className="flex items-center gap-3 mb-4">
-              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900/80 border border-slate-700/50 text-slate-300 text-[10px] font-mono uppercase tracking-widest">
-                <span className="w-1.5 h-1.5 rounded-full bg-purple-400 animate-ping" />
-                Sovereign Intelligence OS
-              </span>
-              <span className="text-slate-500 text-[11px] font-mono">
-                Alpha Prototype · v1.0 Architecture
-              </span>
-            </div>
+      {/* ── Ambient Background Lighting ───────────────────────────────── */}
+      <div className="absolute top-1/4 left-10 w-[600px] h-[600px] bg-purple-900/10 blur-[180px] rounded-full pointer-events-none" />
+      <div className="absolute bottom-1/4 right-10 w-[600px] h-[600px] bg-blue-900/10 blur-[180px] rounded-full pointer-events-none" />
 
-            <h2 className="text-4xl md:text-6xl lg:text-7xl font-black text-white tracking-tighter leading-none mb-6">
-              GAGOS
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-blue-400 to-emerald-400 ml-4 font-light">
-                ENGINE
-              </span>
-            </h2>
+      {/* ── SEQUENCE 1: Fullscreen Cinematic Manifesto Hero ───────────── */}
+      <div className="min-h-screen flex flex-col justify-center px-4 sm:px-8 max-w-[1400px] mx-auto relative z-10 pt-20">
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 1 }}
+          className="max-w-4xl"
+        >
+          <div className="flex items-center gap-3 mb-6">
+            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-slate-700/80 text-slate-300 text-[10px] font-mono uppercase tracking-widest shadow-xl">
+              <span className="w-2 h-2 rounded-full bg-purple-400 animate-ping" />
+              Sovereign Agentic Operating System
+            </span>
+            <span className="text-slate-500 text-[11px] font-mono">
+              Research Prototype · v1.0 Thesis
+            </span>
+          </div>
 
-            <div className="relative pl-6 border-l-2 border-purple-500/40 mb-6">
-              <span className="absolute -top-4 -left-2 text-6xl text-purple-500/10 font-serif pointer-events-none">“</span>
-              <p className="text-base md:text-lg text-slate-300 font-light italic leading-relaxed">
-                Frontier AI intelligence is improving exponentially. The safety and authority infrastructure around it is not. GAGOS solves how humans safely use intelligence greater than their own without surrendering authority.
-              </p>
-            </div>
+          <h2 className="text-5xl sm:text-7xl md:text-8xl font-black tracking-tighter text-white leading-none mb-8">
+            GAGOS
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-blue-400 to-emerald-400 ml-4 font-light">
+              AI-OS
+            </span>
+          </h2>
 
-            <p className="text-xs md:text-sm text-slate-400 font-mono leading-relaxed max-w-2xl">
-              A local-first cognitive operating system. A compact Ollama clerk manages context and privacy, cloud models provide replaceable intelligence, and deterministic policies enforce absolute human sovereignty over execution and memory.
+          <div className="relative pl-8 border-l-2 border-purple-500/50 mb-8 bg-slate-950/40 p-6 rounded-r-2xl backdrop-blur-xl border-y border-r border-white/5">
+            <span className="absolute -top-6 -left-3 text-7xl text-purple-500/15 font-serif pointer-events-none">“</span>
+            <p className="text-lg sm:text-xl md:text-2xl text-slate-200 font-light italic leading-relaxed">
+              Frontier AI intelligence is improving exponentially. The safety and authority infrastructure around it is not. GAGOS solves how humans safely use intelligence greater than their own without surrendering authority.
             </p>
           </div>
 
-          <div className="flex flex-col sm:flex-row items-start lg:items-end gap-4">
+          <p className="text-sm sm:text-base text-slate-400 font-mono leading-relaxed max-w-3xl mb-10">
+            A local-first cognitive operating system. A compact Ollama clerk manages context and privacy, cloud models provide replaceable intelligence, and deterministic policies enforce absolute human sovereignty over execution and memory.
+          </p>
+
+          <div className="flex flex-wrap items-center gap-4">
             <a
               href="https://github.com/swap821/ai-editor"
               target="_blank"
               rel="noreferrer"
-              className="flex items-center gap-3 px-6 py-3.5 bg-slate-900/90 hover:bg-slate-800 border border-slate-700/60 hover:border-purple-500/50 text-white text-xs font-mono uppercase tracking-widest rounded-xl transition-all duration-300 shadow-xl group"
+              className="flex items-center gap-3 px-8 py-4 bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 hover:border-purple-500/60 text-white text-xs font-mono uppercase tracking-widest rounded-xl transition-all duration-300 shadow-2xl group backdrop-blur-xl"
             >
-              <svg className="w-4 h-4 text-purple-400 group-hover:rotate-12 transition-transform duration-300" fill="currentColor" viewBox="0 0 24 24">
+              <svg className="w-5 h-5 text-purple-400 group-hover:rotate-12 transition-transform duration-300" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
               </svg>
-              View GitHub Repo
+              View Repository on GitHub
             </a>
+
+            <div className="flex items-center gap-2 text-slate-500 font-mono text-xs pl-4">
+              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+              <span>Scroll down to explore architecture</span>
+            </div>
           </div>
+        </motion.div>
+      </div>
+
+      {/* ── SEQUENCE 2: The Four Constitutional Pillars (Full Viewport) ── */}
+      <div className="min-h-screen flex flex-col justify-center px-4 sm:px-8 max-w-[1400px] mx-auto relative z-10 py-24">
+        <div className="flex items-center gap-4 mb-12">
+          <h3 className="text-xs font-mono font-bold uppercase tracking-[0.3em] text-purple-400">
+            [ 01 ] Constitutional Separations
+          </h3>
+          <div className="h-[1px] flex-1 bg-gradient-to-r from-purple-500/30 via-slate-800 to-transparent" />
         </div>
 
-        {/* ── 2. The Four Pillars (Monumental Glass Cards) ── */}
-        <div className="mb-20">
-          <div className="flex items-center gap-4 mb-8">
-            <h3 className="text-xs font-mono font-bold uppercase tracking-[0.25em] text-slate-400">
-              Constitutional Pillars
-            </h3>
-            <div className="h-[1px] flex-1 bg-gradient-to-r from-slate-800 to-transparent" />
-          </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {CONSTITUTIONAL_SEPARATIONS.map((sep, idx) => (
+            <motion.div
+              key={sep.num}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: idx * 0.1, duration: 0.7 }}
+              className="relative rounded-2xl p-7 overflow-hidden border border-white/10 bg-slate-950/70 backdrop-blur-2xl group hover:border-purple-500/50 transition-all duration-500 shadow-2xl flex flex-col justify-between"
+              style={{ minHeight: 320 }}
+            >
+              {/* Massive Embedded Background Numeral */}
+              <span className="absolute -bottom-6 -right-3 text-8xl font-black text-slate-900/80 select-none group-hover:text-slate-800/60 transition-colors duration-500 font-mono">
+                {sep.num}
+              </span>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-            {CONSTITUTIONAL_SEPARATIONS.map((sep, idx) => (
-              <motion.div
-                key={sep.num}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: idx * 0.08, duration: 0.6 }}
-                className="relative rounded-2xl p-6 overflow-hidden border border-white/5 bg-slate-950/40 backdrop-blur-2xl group hover:border-slate-700/60 transition-all duration-500"
-              >
-                {/* Massive Roman Numeral Background */}
-                <span className="absolute -bottom-4 -right-2 text-7xl font-black text-slate-900/60 select-none group-hover:text-slate-800/40 transition-colors duration-500">
-                  {sep.num}
-                </span>
-
-                <div className="relative z-10 flex flex-col h-full justify-between">
-                  <div>
-                    <div className="flex items-center justify-between mb-4">
-                      <span
-                        className="text-[10px] font-mono font-bold px-2 py-0.5 rounded border"
-                        style={{ color: sep.color, borderColor: `${sep.color}30`, background: `${sep.color}10` }}
-                      >
-                        PILLAR {sep.num}
-                      </span>
-                      <div className="w-1.5 h-1.5 rounded-full" style={{ background: sep.color }} />
-                    </div>
-
-                    <h4 className="text-base font-bold text-white mb-1 group-hover:text-purple-200 transition-colors">
-                      {sep.title}
-                    </h4>
-
-                    <p className="text-[10px] font-mono text-slate-400 mb-3">
-                      {sep.subtitle}
-                    </p>
-
-                    <p className="text-[11px] font-mono text-slate-500 leading-relaxed">
-                      {sep.desc}
-                    </p>
-                  </div>
+              <div className="relative z-10">
+                <div className="flex items-center justify-between mb-6">
+                  <span
+                    className="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded border"
+                    style={{ color: sep.color, borderColor: `${sep.color}40`, background: `${sep.color}15` }}
+                  >
+                    PILLAR {sep.num}
+                  </span>
+                  <div className="w-2 h-2 rounded-full shadow-lg" style={{ background: sep.color }} />
                 </div>
-              </motion.div>
-            ))}
-          </div>
+
+                <h4 className="text-lg font-bold text-white mb-2 group-hover:text-purple-200 transition-colors">
+                  {sep.title}
+                </h4>
+
+                <p className="text-[11px] font-mono text-slate-400 mb-4">
+                  {sep.subtitle}
+                </p>
+              </div>
+
+              <p className="text-xs font-mono text-slate-400 leading-relaxed relative z-10">
+                {sep.desc}
+              </p>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+
+      {/* ── SEQUENCE 3: Governed Execution Trace & Architecture Modules ─ */}
+      <div className="min-h-screen flex flex-col justify-center px-4 sm:px-8 max-w-[1400px] mx-auto relative z-10 py-24">
+        <div className="flex items-center gap-4 mb-12">
+          <h3 className="text-xs font-mono font-bold uppercase tracking-[0.3em] text-blue-400">
+            [ 02 ] Governed Execution Trace & Core Modules
+          </h3>
+          <div className="h-[1px] flex-1 bg-gradient-to-r from-blue-500/30 via-slate-800 to-transparent" />
         </div>
 
-        {/* ── 3. High-Tech Containment Unit (3D Organism + Trace) ── */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-20">
-
-          {/* LEFT: Request Trace */}
-          <div className="lg:col-span-4 rounded-2xl p-6 bg-slate-950/80 border border-slate-800/80 backdrop-blur-2xl flex flex-col justify-between">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-16">
+          {/* Scroll Trace Sidebar */}
+          <div className="lg:col-span-4 rounded-2xl p-7 bg-slate-950/85 border border-slate-800 backdrop-blur-2xl flex flex-col justify-between shadow-2xl">
             <div>
-              <div className="flex items-center justify-between mb-6 pb-4 border-b border-slate-800/60">
-                <span className="text-[10px] font-mono font-bold text-slate-400 uppercase tracking-widest">
-                  Governed Execution Trace
+              <div className="flex items-center justify-between mb-6 pb-4 border-b border-slate-800">
+                <span className="text-[11px] font-mono font-bold text-slate-300 uppercase tracking-widest">
+                  Execution Pipeline
                 </span>
-                <span className="flex items-center gap-1.5 text-[9px] font-mono text-emerald-400 bg-emerald-950/40 px-2 py-0.5 rounded border border-emerald-800/40">
+                <span className="flex items-center gap-1.5 text-[9.5px] font-mono text-emerald-400 bg-emerald-950/60 px-2.5 py-0.5 rounded border border-emerald-800">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                  REAL-TIME
+                  SCROLL-LINKED
                 </span>
               </div>
-              <ArchFlow />
+              <ScrollArchFlow activeIndex={traceIndex} />
             </div>
 
-            <div className="mt-6 pt-4 border-t border-slate-800/40 text-[9px] font-mono text-slate-500 flex justify-between">
+            <div className="mt-8 pt-4 border-t border-slate-800 text-[10px] font-mono text-slate-500 flex justify-between">
               <span>Deterministic Enforcement</span>
               <span className="text-slate-400">Zero Self-Approval</span>
             </div>
           </div>
 
-          {/* RIGHT: Living Mirror 3D Brain */}
-          <div className="lg:col-span-8 relative rounded-2xl overflow-hidden bg-black/60 border border-purple-500/20 shadow-2xl min-h-[480px]">
-            {/* Containment Unit Header */}
-            <div className="absolute top-4 left-4 z-10 flex items-center gap-3">
-              <span className="text-[9px] font-mono uppercase tracking-widest px-3 py-1 rounded-md bg-slate-950/80 border border-purple-500/30 text-purple-300 backdrop-blur-md">
-                Living Mirror · State Representation
-              </span>
-            </div>
-
-            <div className="absolute top-4 right-4 z-10 flex gap-2">
-              <span className="text-[9px] font-mono px-2.5 py-1 rounded-md bg-slate-950/80 border border-slate-800 text-slate-400 backdrop-blur-md">
-                GLSL Voronoi Cortex
-              </span>
-              <span className="text-[9px] font-mono px-2.5 py-1 rounded-md bg-slate-950/80 border border-slate-800 text-slate-400 backdrop-blur-md">
-                PostFX Bloom
-              </span>
-            </div>
-
-            <AuthenticSuperbrain />
-
-            {/* Region Overlay Footer */}
-            <div className="absolute bottom-4 left-4 right-4 z-10 grid grid-cols-2 sm:grid-cols-4 gap-2 p-3 rounded-xl bg-slate-950/90 border border-slate-800/80 backdrop-blur-xl text-[9px] font-mono text-slate-400">
-              <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#19d4f0]" />
-                <span>Parietal · Attention</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#ff3b28]" />
-                <span>Frontal · Planning</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#9b3bff]" />
-                <span>Occipital · Memory</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#36f07a]" />
-                <span>Temporal · Tools</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* ── 4. Implemented Module Grid ───────────────────── */}
-        <div className="mb-12">
-          <div className="flex items-center gap-4 mb-8">
-            <h3 className="text-xs font-mono font-bold uppercase tracking-[0.25em] text-slate-400">
-              Proven Architecture Modules
-            </h3>
-            <div className="h-[1px] flex-1 bg-gradient-to-r from-slate-800 to-transparent" />
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {/* Module Cards Grid */}
+          <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
             {MODULE_CARDS.map((card, i) => (
               <ModuleCard
                 key={card.num}
@@ -455,17 +450,17 @@ export default function FlagshipGagos() {
           </div>
         </div>
 
-        {/* ── 5. Footer Tech Strip ─────────────────────────── */}
-        <div className="flex flex-wrap items-center justify-between gap-4 pt-8 border-t border-slate-800/60 text-slate-500 font-mono text-[10px]">
+        {/* Footer Tech Topology */}
+        <div className="flex flex-wrap items-center justify-between gap-4 pt-8 border-t border-slate-800/80 text-slate-400 font-mono text-[11px]">
           <div className="flex items-center gap-3">
-            <span className="uppercase tracking-widest text-slate-400">Tech Topology:</span>
-            <span>Python 3.11</span> · <span>FastAPI</span> · <span>Ollama</span> · <span>Docker</span> · <span>Three.js</span> · <span>SQLite</span>
+            <span className="uppercase tracking-widest text-slate-300 font-bold">Tech Topology:</span>
+            <span>Python 3.11</span> · <span>FastAPI</span> · <span>Ollama</span> · <span>Docker Sandbox</span> · <span>Three.js</span> · <span>SQLite</span>
           </div>
           <div>
-            Governance Baseline · Single-Operator Scale
+            Governed Agentic Guided Operating System · Single-Operator Scale
           </div>
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 }
