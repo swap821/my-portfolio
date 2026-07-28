@@ -5,34 +5,31 @@ import { sanityClient } from '../sanityClient';
 
 const defaultSkillsData = [
   {
-    category: 'Frontend Development',
+    category: 'Frontend & UI/UX Motion',
     items: [
-      { name: 'React.js', iconKey: 'React', usage: 'Engineered complex UIs and scalable component architectures.', projects: [{ name: 'DevStore', targetIndex: 0 }, { name: 'Live Chat', targetIndex: 2 }, { name: 'Crypto Tracker', targetIndex: 4 }] },
-      { name: 'JavaScript (ES6+)', iconKey: 'JavaScript', usage: 'Wrote robust ES6+ logic for real-time data processing and state mutations.', projects: [{ name: 'Crypto Tracker', targetIndex: 4 }, { name: 'Live Chat', targetIndex: 2 }] },
-      { name: 'Tailwind CSS', iconKey: 'Tailwind', usage: 'Designed responsive, glassmorphic interfaces with utility-first styling.', projects: [{ name: 'Placement Portal', targetIndex: 1 }, { name: 'Kanban Board', targetIndex: 3 }] },
-      { name: 'HTML5 & CSS3', iconKey: 'HTML', usage: 'Structured semantic DOM trees with advanced keyframe animations.', projects: [{ name: 'All Projects', targetIndex: 0 }] },
-      { name: 'Zustand / Redux', iconKey: 'React', usage: 'Implemented lightweight, scalable global state management.', projects: [{ name: 'DevStore', targetIndex: 0 }, { name: 'Kanban Board', targetIndex: 3 }] },
-      { name: 'Vite', iconKey: 'Vite', usage: 'Optimized build times and Hot Module Replacement (HMR).', projects: [{ name: 'Kanban Board', targetIndex: 3 }, { name: 'Crypto Tracker', targetIndex: 4 }] },
+      { name: 'React.js', iconKey: 'React', usage: 'Engineered complex UIs and scalable component architectures.', projects: [{ name: 'DevStore', targetIndex: 4 }, { name: 'Live Chat', targetIndex: 6 }] },
+      { name: 'Framer Motion', iconKey: 'Framer Motion', usage: 'Implemented spring physics, staggered entry reveals, and card motion animations.', projects: [{ name: 'Face Emotion Detector', targetIndex: 1 }, { name: 'Live Chat', targetIndex: 6 }] },
+      { name: 'Lenis Smooth Scroll', iconKey: 'Lenis', usage: 'Integrated smooth physics-based momentum scrolling across web applications.', projects: [{ name: 'Crypto Tracker', targetIndex: 5 }] },
+      { name: 'Magic UI & Tailwind', iconKey: 'Magic UI', usage: 'Designed Bento Grids, particle canvases, and glassmorphic dashboards.', projects: [{ name: 'AI Career Assistant', targetIndex: 0 }] },
+      { name: 'TypeScript', iconKey: 'TypeScript', usage: 'Enforced strict data modeling, typing, and validation layers.', projects: [{ name: 'DevStore', targetIndex: 4 }, { name: 'Kanban Board', targetIndex: 7 }] },
     ],
   },
   {
-    category: 'Backend Architecture',
+    category: 'Backend & ML Architecture',
     items: [
-      { name: 'Node.js', iconKey: 'Node.js', usage: 'Built scalable backend event loops and API services.', projects: [{ name: 'DevStore', targetIndex: 0 }, { name: 'Live Chat', targetIndex: 2 }] },
-      { name: 'Express.js', iconKey: 'Express', usage: 'Developed RESTful routing, error handling, and middleware.', projects: [{ name: 'Placement Portal', targetIndex: 1 }] },
-      { name: 'RESTful APIs', iconKey: 'Axios', usage: 'Integrated and debounced external financial data endpoints.', projects: [{ name: 'Crypto Tracker', targetIndex: 4 }] },
-      { name: 'JWT Authentication', iconKey: 'Default', usage: 'Secured user sessions and engineered Role-Based Access Control.', projects: [{ name: 'DevStore', targetIndex: 0 }, { name: 'Placement Portal', targetIndex: 1 }] },
-      { name: 'WebSockets', iconKey: 'Socket.io', usage: 'Enabled sub-second bi-directional messaging and event broadcasting.', projects: [{ name: 'Live Chat', targetIndex: 2 }] },
+      { name: 'Python Async (FastAPI/Flask)', iconKey: 'FastAPI', usage: 'Offloaded ML model inferences to ThreadPoolExecutor and asyncio.to_thread to prevent event-loop freezing.', projects: [{ name: 'Face Emotion Detector', targetIndex: 1 }, { name: 'ML Student Predictor', targetIndex: 2 }] },
+      { name: 'Node.js & Express', iconKey: 'Node.js', usage: 'Built scalable backend event loops, REST endpoints, and decoupled API architectures.', projects: [{ name: 'DevStore', targetIndex: 4 }, { name: 'Kanban Board', targetIndex: 7 }] },
+      { name: 'WebSockets & Socket.io', iconKey: 'Socket.io', usage: 'Enabled sub-second bi-directional messaging and event broadcasting.', projects: [{ name: 'Live Chat', targetIndex: 6 }] },
+      { name: 'Machine Learning Pipelines', iconKey: 'Python', usage: 'Built TensorFlow CNNs and Scikit-Learn prediction pipelines with clean API abstractions.', projects: [{ name: 'ML Student Predictor', targetIndex: 2 }, { name: 'Sentiment Analysis', targetIndex: 3 }] },
     ],
   },
   {
-    category: 'Database & Tools',
+    category: 'Cloud, Database & DevOps',
     items: [
-      { name: 'MongoDB', iconKey: 'MongoDB', usage: 'Designed NoSQL schemas and complex aggregation pipelines.', projects: [{ name: 'DevStore', targetIndex: 0 }, { name: 'Placement Portal', targetIndex: 1 }] },
-      { name: 'TypeScript', iconKey: 'TypeScript', usage: 'Enforced strict data modeling, typing, and validation layers.', projects: [{ name: 'DevStore', targetIndex: 0 }, { name: 'Kanban Board', targetIndex: 3 }] },
-      { name: 'Git & GitHub', iconKey: 'Default', usage: 'Maintained strict version control and branch management.', projects: [{ name: 'Live Chat', targetIndex: 2 }] },
-      { name: 'Vercel / Render', iconKey: 'Default', usage: 'Configured automated CI/CD pipelines for cloud deployments.', projects: [{ name: 'Crypto Tracker', targetIndex: 4 }] },
-      { name: 'Stripe Integration', iconKey: 'Stripe', usage: 'Engineered secure payment gateways and webhook listeners.', projects: [{ name: 'DevStore', targetIndex: 0 }] },
+      { name: 'MongoDB', iconKey: 'MongoDB', usage: 'Designed NoSQL schemas and complex aggregation pipelines.', projects: [{ name: 'DevStore', targetIndex: 4 }, { name: 'Kanban Board', targetIndex: 7 }] },
+      { name: 'Vercel & Render CI/CD', iconKey: 'Default', usage: 'Configured SPA routing rewrites and automated deployment pipelines.', projects: [{ name: 'All 8 Projects', targetIndex: 0 }] },
+      { name: 'Stripe Integration', iconKey: 'Stripe', usage: 'Engineered secure payment gateways and real-time webhook listeners.', projects: [{ name: 'DevStore', targetIndex: 4 }] },
+      { name: 'Git & GitHub Workflows', iconKey: 'Default', usage: 'Maintained strict version control, branch releases, and repo documentation.', projects: [{ name: 'All 8 Projects', targetIndex: 0 }] },
     ],
   }
 ];

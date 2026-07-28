@@ -37,7 +37,10 @@ export const techIcons = {
   "Deep Learning": <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-3.5 h-3.5 text-[#7C3AED]"><path strokeLinecap="round" strokeLinejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>,
   Recharts: <svg viewBox="0 0 24 24" fill="currentColor" className="w-3.5 h-3.5 text-[#22B5BF]"><path d="M3 3v18h18V3H3zm16 16H5V5h14v14zM7 12h2v5H7v-5zm4-3h2v8h-2V9zm4-2h2v10h-2V7z"/></svg>,
   "Sentiment Analysis": <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-3.5 h-3.5 text-[#14B8A6]"><path strokeLinecap="round" strokeLinejoin="round" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>,
-  "TF-IDF": <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-3.5 h-3.5 text-[#6366F1]"><path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h10M4 18h16"/></svg>,
+  "Framer Motion": <svg viewBox="0 0 24 24" fill="currentColor" className="w-3.5 h-3.5 text-[#E15156]"><path d="M4 0h16v8h-8zM4 8h8l8 8H4zM4 16h8v8z"/></svg>,
+  Lenis: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-3.5 h-3.5 text-[#00E5FF]"><path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>,
+  FastAPI: <svg viewBox="0 0 24 24" fill="currentColor" className="w-3.5 h-3.5 text-[#059669]"><path d="M12 0C5.37 0 0 5.37 0 12s5.37 12 12 12 12-5.37 12-12S18.63 0 12 0zm-1 18h-2v-6H6l6-8v6h3l-6 8z"/></svg>,
+  "Magic UI": <svg viewBox="0 0 24 24" fill="currentColor" className="w-3.5 h-3.5 text-[#A855F7]"><path d="M12 2L9.5 9.5 2 12l7.5 2.5L12 22l2.5-7.5L22 12l-7.5-2.5z"/></svg>,
   Default: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-3.5 h-3.5 text-gray-400"><path strokeLinecap="round" strokeLinejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
 };
 
@@ -54,6 +57,7 @@ export const techColors = {
   "spaCy": "#09A3D5", RAG: "#F59E0B", CNN: "#EC4899", LSTM: "#8B5CF6",
   Matplotlib: "#11557C", "Deep Learning": "#7C3AED", Recharts: "#22B5BF",
   "Sentiment Analysis": "#14B8A6", "TF-IDF": "#6366F1",
+  "Framer Motion": "#E15156", Lenis: "#00E5FF", FastAPI: "#059669", "Magic UI": "#A855F7",
   Default: "#9CA3AF"
 };
 

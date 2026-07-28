@@ -13,49 +13,119 @@ import 'swiper/css/navigation';
 
 const defaultProjects = [
   { 
-    title: "DevStore", 
-    desc: "A full-stack e-commerce platform featuring seamless Stripe integration for secure, real-time payment processing.",
+    title: "AI Career Assistant", 
+    desc: "An AI-powered resume and career optimization platform featuring Magic UI Bento Grids and interactive skill modeling.",
     spotlights: [
-      "Engineered real-time Stripe webhook sync",
-      "Optimized Redux state for complex cart logic"
+      "Magic UI Bento Grid and cyber particle aesthetics",
+      "Asynchronous resume processing and job matching algorithms"
     ],
     tech: [
-      { name: "TypeScript", percent: 79.1, usage: "Primary application logic & static typing" },
-      { name: "CSS", percent: 15.8, usage: "Custom styling and layout" },
-      { name: "JavaScript", percent: 3.2, usage: "Configuration and build scripts" },
-      { name: "HTML", percent: 1.9, usage: "Document structure" }
+      { name: "React", percent: 45.0, usage: "Frontend SPA interface" },
+      { name: "Magic UI", percent: 25.0, usage: "Bento Grid & Particle components" },
+      { name: "Python", percent: 20.0, usage: "Backend parsing pipeline" },
+      { name: "FastAPI", percent: 10.0, usage: "Async REST API endpoints" }
+    ],
+    github: "https://github.com/swap821/ai-career-assistant",
+    demo: "https://ai-career-assistant.vercel.app",
+    image: "/projects/placement.png" 
+  },
+  { 
+    title: "Face Emotion Detector", 
+    desc: "Real-time facial expression and emotion recognition app powered by Deep Learning CNNs and non-blocking threads.",
+    spotlights: [
+      "Offloaded TensorFlow CNN inference to ThreadPoolExecutor",
+      "Framer Motion spring physics for dynamic face tracking"
+    ],
+    tech: [
+      { name: "Python", percent: 40.0, usage: "Deep Learning CNN pipeline" },
+      { name: "TensorFlow", percent: 25.0, usage: "Emotion classification model" },
+      { name: "React", percent: 20.0, usage: "Live camera stream & HUD" },
+      { name: "Framer Motion", percent: 15.0, usage: "Spring physics motion effects" }
+    ],
+    github: "https://github.com/swap821/face-emotion-detector",
+    demo: "https://face-emotion-detector.vercel.app",
+    image: "/projects/chat.png" 
+  },
+  { 
+    title: "ML Student Predictor", 
+    desc: "Predictive analytics engine estimating academic performance using Scikit-Learn with async offloading.",
+    spotlights: [
+      "Non-blocking asyncio.to_thread inference execution",
+      "Magic UI NumberTicker for dynamic score counter reveals"
+    ],
+    tech: [
+      { name: "Python", percent: 40.0, usage: "Scikit-Learn ML pipeline" },
+      { name: "FastAPI", percent: 30.0, usage: "Async Web API framework" },
+      { name: "React", percent: 20.0, usage: "Interactive input dashboard" },
+      { name: "Framer Motion", percent: 10.0, usage: "Animated ticker displays" }
+    ],
+    github: "https://github.com/swap821/ml-student-predictor",
+    demo: "https://ml-student-predictor.vercel.app",
+    image: "/projects/kanban.png" 
+  },
+  { 
+    title: "Sentiment Analysis App", 
+    desc: "High-throughput NLP text and CSV batch analyzer with real-time sentiment scoring and animated visual cards.",
+    spotlights: [
+      "Optimized CSV batch processing event loop",
+      "Framer Motion scale and reveal result pop-ins"
+    ],
+    tech: [
+      { name: "Python", percent: 45.0, usage: "NLP & Scikit-Learn pipeline" },
+      { name: "Flask", percent: 25.0, usage: "Backend REST endpoints" },
+      { name: "React", percent: 20.0, usage: "Frontend analysis interface" },
+      { name: "Framer Motion", percent: 10.0, usage: "Result reveal animations" }
+    ],
+    github: "https://github.com/swap821/sentiment-analysis-app",
+    demo: "https://sentiment-analysis-app.vercel.app",
+    image: "/projects/crypto.png" 
+  },
+  { 
+    title: "DevStore E-Commerce", 
+    desc: "Full-stack e-commerce platform with real-time Stripe webhooks and smooth animated cart drawer transitions.",
+    spotlights: [
+      "Engineered real-time Stripe webhook sync",
+      "Framer Motion spring physics for cart drawer"
+    ],
+    tech: [
+      { name: "TypeScript", percent: 55.0, usage: "Typed frontend & backend logic" },
+      { name: "React", percent: 25.0, usage: "Storefront UI & state" },
+      { name: "Node.js", percent: 12.0, usage: "Express API server" },
+      { name: "Stripe", percent: 8.0, usage: "Payment gateway integration" }
     ],
     github: "https://github.com/swap821/mini-ecommerce",
     demo: "https://mini-ecommerce-six-gold.vercel.app",
     image: "/projects/ecommerce.png" 
   },
   { 
-    title: "Placement Portal", 
-    desc: "A role-based management system designed to streamline job drives, student applications, and recruiter workflows.",
+    title: "Crypto Tracker", 
+    desc: "API-driven financial dashboard featuring Lenis smooth scrolling and resilient mock fallback mechanisms.",
     spotlights: [
-      "Role-Based Access Control (RBAC) architecture",
-      "Complex MongoDB aggregation for filtering"
+      "Integrated Lenis smooth scroll engine",
+      "Resilient CoinGecko API rate-limit fallbacks"
     ],
     tech: [
-      { name: "JavaScript", percent: 48.5, usage: "Core frontend and backend logic" },
-      { name: "HTML", percent: 38.8, usage: "Application structure and templates" },
-      { name: "CSS", percent: 12.7, usage: "Component styling and UI layout" }
+      { name: "JavaScript", percent: 50.0, usage: "Chart rendering & API logic" },
+      { name: "React", percent: 30.0, usage: "Dashboard component matrix" },
+      { name: "Lenis", percent: 10.0, usage: "Physics-based scroll engine" },
+      { name: "Tailwind", percent: 10.0, usage: "Glassmorphic styling" }
     ],
-    github: "https://github.com/swap821/campus-placement-portal",
-    demo: "https://github.com/swap821/campus-placement-portal",
-    image: "/projects/placement.png" 
+    github: "https://github.com/swap821/crypto-tracker",
+    demo: "https://crypto-tracker-five-eosin.vercel.app",
+    image: "/projects/crypto.png" 
   },
   { 
     title: "Live Chat App", 
-    desc: "An interactive messaging application utilizing WebSockets to handle instantaneous data flow and live communication.",
+    desc: "Real-time WebSocket chat room with instant message delivery and Framer Motion spring pop-in bubbles.",
     spotlights: [
-      "Event-driven WebSocket server architecture",
-      "Optimized bi-directional payload routing"
+      "Sub-second WebSocket message broadcasting",
+      "Framer Motion spring physics for incoming chat bubbles"
     ],
     tech: [
-      { name: "JavaScript", percent: 74.3, usage: "Client/Server WebSocket logic" },
-      { name: "CSS", percent: 23.0, usage: "Chat interface styling" },
-      { name: "HTML", percent: 2.7, usage: "Base document structure" }
+      { name: "JavaScript", percent: 45.0, usage: "WebSocket event loop" },
+      { name: "React", percent: 30.0, usage: "Real-time chat client" },
+      { name: "Socket.io", percent: 15.0, usage: "Bi-directional transport" },
+      { name: "Framer Motion", percent: 10.0, usage: "Bubble pop-in animations" }
     ],
     github: "https://github.com/swap821/live-chat-app",
     demo: "https://live-chat-app-five-amber.vercel.app",
@@ -63,36 +133,20 @@ const defaultProjects = [
   },
   { 
     title: "Kanban Board", 
-    desc: "A productivity dashboard featuring complex state management and an intuitive drag-and-drop user interface.",
+    desc: "Productivity board with glassmorphic columns, drag-and-drop state matrix, and decoupled Render API resilience.",
     spotlights: [
-      "Immutable state matrix management",
-      "Optimized drag-and-drop render cycles"
+      "Decoupled backend database connection strategy",
+      "Framer Motion staggered column reveals"
     ],
     tech: [
-      { name: "TypeScript", percent: 67.6, usage: "Strictly typed application state" },
-      { name: "JavaScript", percent: 17.2, usage: "Utility functions and configs" },
-      { name: "CSS", percent: 13.5, usage: "Board and card styling" },
-      { name: "HTML", percent: 1.7, usage: "Base markup" }
+      { name: "TypeScript", percent: 50.0, usage: "Strict board state matrix" },
+      { name: "React", percent: 30.0, usage: "Drag-and-drop interface" },
+      { name: "Node.js", percent: 10.0, usage: "Express REST backend" },
+      { name: "MongoDB", percent: 10.0, usage: "NoSQL document store" }
     ],
     github: "https://github.com/swap821/kanban-project",
-    demo: "https://github.com/swap821/kanban-project",
+    demo: "https://kanban-project-gamma-roan.vercel.app",
     image: "/projects/kanban.png" 
-  },
-  { 
-    title: "Crypto Tracker", 
-    desc: "An API-driven dashboard providing live market data, price tracking, and analytics for various cryptocurrencies.",
-    spotlights: [
-      "Debounced REST API polling for live data",
-      "Dynamic canvas chart rendering & memoization"
-    ],
-    tech: [
-      { name: "JavaScript", percent: 80.2, usage: "Data fetching and chart rendering" },
-      { name: "CSS", percent: 17.6, usage: "Dashboard styling" },
-      { name: "HTML", percent: 2.2, usage: "Core layout structure" }
-    ],
-    github: "https://github.com/swap821/crypto-tracker",
-    demo: "https://crypto-tracker-five-eosin.vercel.app",
-    image: "/projects/crypto.png" 
   }
 ];
 
