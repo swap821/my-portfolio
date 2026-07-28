@@ -1,185 +1,146 @@
-import React, { useMemo, useRef } from 'react';
+import React, { Suspense, useMemo, useRef } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
-import { Suspense } from 'react';
+import { useGLTF } from '@react-three/drei';
+import { EffectComposer, Bloom, ChromaticAberration } from '@react-three/postprocessing';
+import { BlendFunction } from 'postprocessing';
 import * as THREE from 'three';
+import BrainModel from './BrainModel';
 import AccretionCore from './AccretionCore';
 import CosmicBackground from './CosmicBackground';
-import NervousSystem from './NervousSystem';
 
-const TAU = Math.PI * 2;
+// Pre-warm the GLB loader
+useGLTF.preload('/models/brain.glb');
 
-// --- Inner Core Brain Sphere (GLSL Shader) ---
-const CORTEX_VERTEX = /* glsl */`
-  varying vec3 vNormal;
-  varying vec3 vPosition;
-  uniform float uTime;
-  uniform float uBreath;
+// ---------------------------------------------------------------------------
+// Shared CognitionUniforms — phase-locked across ALL layers, written once/frame
+// ---------------------------------------------------------------------------
+function createCognitionUniforms() {
+  return {
+    uTime:        { value: 0 },
+    uBreath:      { value: 0.5 },
+    uRimGain:     { value: 1.4 },
+    uSssScale:    { value: 0.9 },
+    uCoreGain:    { value: 0.18 },
+    uBurst:       { value: 0 },
+    uBackLightDir:{ value: new THREE.Vector3(0,0.1,-1).normalize() },
+    uModeTint:    { value: new THREE.Color('#10164a') },
+    uWaveOrigins: { value: [new THREE.Vector3(0,10,0), new THREE.Vector3(0,10,0), new THREE.Vector3(0,10,0)] },
+    uWaveTimes:   { value: [-10, -10, -10] },
+    uHold:        { value: 0 },
+  };
+}
 
-  void main() {
-    vNormal = normalize(normalMatrix * normal);
-    vPosition = position;
-    float breathScale = 1.0 + uBreath * 0.012;
-    vec3 pos = position * breathScale;
-    gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);
-  }
-`;
+// Module-level so scene mounts once — not a hook violation
+const SCENE_UNIFORMS = createCognitionUniforms();
 
-const CORTEX_FRAGMENT = /* glsl */`
-  varying vec3 vNormal;
-  varying vec3 vPosition;
-  uniform float uTime;
-  uniform float uBreath;
-  uniform float uBurst;
+// ---------------------------------------------------------------------------
+// Uniform master writer — ticks every frame to animate breath/burst
+// ---------------------------------------------------------------------------
+function UniformMaster() {
+  const waveScheduleRef = useRef({ nextAt: 0, slotIndex: 0 });
 
-  void main() {
-    vec3 N = normalize(vNormal);
-    vec3 lightDir = normalize(vec3(0.5, 1.0, 0.8));
-    float diffuse = max(dot(N, lightDir), 0.0);
-
-    // Rim / fresnel glow
-    vec3 viewDir = normalize(-vPosition);
-    float rim = pow(1.0 - abs(dot(N, viewDir)), 3.5);
-
-    // Voronoi-ish pulsing surface
-    float pulse = sin(uTime * 0.8 + vPosition.y * 6.0) * 0.5 + 0.5;
-
-    vec3 baseColor = vec3(0.05, 0.03, 0.12);
-    vec3 rimColor = mix(vec3(0.3, 0.1, 0.9), vec3(0.1, 0.6, 1.0), pulse);
-    rimColor = mix(rimColor, vec3(1.0, 0.4, 0.6), uBurst * 0.5);
-
-    vec3 finalColor = baseColor + rimColor * rim * (1.2 + uBreath * 0.6 + uBurst * 0.8);
-    finalColor += vec3(0.02, 0.08, 0.15) * diffuse;
-
-    float alpha = 0.88 + rim * 0.1;
-    gl_FragColor = vec4(finalColor, alpha);
-  }
-`;
-
-function BrainCore() {
-  const meshRef = useRef(null);
-  const uniforms = useMemo(() => ({
-    uTime: { value: 0 },
-    uBreath: { value: 0.5 },
-    uBurst: { value: 0.3 },
-  }), []);
-
-  useFrame(({ clock }) => {
+  useFrame(({ clock }, delta) => {
     const t = clock.elapsedTime;
-    uniforms.uTime.value = t;
-    // Organic breath: slow, asymmetric
-    uniforms.uBreath.value = Math.sin(t * 0.6) * 0.5 + 0.5 + Math.sin(t * 0.23) * 0.15;
+
+    // Asymmetric systolic breath
+    SCENE_UNIFORMS.uTime.value  = t;
+    SCENE_UNIFORMS.uBreath.value = Math.max(0,
+      Math.sin(t * 0.63) * 0.5 + 0.5 +
+      Math.sin(t * 0.23) * 0.18 +
+      Math.sin(t * 1.1)  * 0.04
+    );
+
     // Occasional burst
-    uniforms.uBurst.value = Math.max(0, Math.sin(t * 0.18) * 0.4);
-  });
+    SCENE_UNIFORMS.uBurst.value = Math.max(0, Math.sin(t * 0.18) * 0.35);
 
-  return (
-    <mesh ref={meshRef} frustumCulled={false}>
-      <icosahedronGeometry args={[1.5, 5]} />
-      <shaderMaterial
-        vertexShader={CORTEX_VERTEX}
-        fragmentShader={CORTEX_FRAGMENT}
-        uniforms={uniforms}
-        transparent
-        depthWrite={true}
-        side={THREE.FrontSide}
-      />
-    </mesh>
-  );
-}
-
-// Inner orbiting sparks (NeuralAura stand-in)
-function NeuralSparks() {
-  const count = 60;
-  const groupRef = useRef(null);
-  const positions = useMemo(() => {
-    const pos = new Float32Array(count * 3);
-    for (let i = 0; i < count; i++) {
-      const phi = Math.acos(2 * Math.random() - 1);
-      const theta = Math.random() * TAU;
-      const r = 1.5 + Math.random() * 0.4;
-      pos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
-      pos[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
-      pos[i * 3 + 2] = r * Math.cos(phi);
-    }
-    return pos;
-  }, [count]);
-
-  const colors = useMemo(() => {
-    const col = new Float32Array(count * 3);
-    const palette = [
-      [0.25, 0.91, 1.0],
-      [0.61, 0.23, 1.0],
-      [0.9, 0.17, 0.83],
-      [0.1, 0.83, 0.94],
-    ];
-    for (let i = 0; i < count; i++) {
-      const c = palette[Math.floor(Math.random() * palette.length)];
-      col[i * 3] = c[0];
-      col[i * 3 + 1] = c[1];
-      col[i * 3 + 2] = c[2];
-    }
-    return col;
-  }, [count]);
-
-  useFrame(({ clock }) => {
-    if (groupRef.current) {
-      groupRef.current.rotation.y = clock.elapsedTime * 0.15;
-      groupRef.current.rotation.x = clock.elapsedTime * 0.07;
+    // Wave scheduler: fire a random thought-wave every 4-8 s (attracts idle mode)
+    const ws = waveScheduleRef.current;
+    if (t >= ws.nextAt) {
+      const slot = ws.slotIndex % 3;
+      const theta = Math.random() * Math.PI * 2;
+      const phi   = Math.acos(2 * Math.random() - 1);
+      const r     = 0.35 + Math.random() * 0.15;
+      SCENE_UNIFORMS.uWaveOrigins.value[slot].set(
+        0 + Math.sin(phi) * Math.cos(theta) * r,
+        0.2 + Math.cos(phi) * 0.4 * r,
+        0.06 + Math.sin(phi) * Math.sin(theta) * r,
+      );
+      SCENE_UNIFORMS.uWaveTimes.value[slot] = t;
+      ws.slotIndex++;
+      ws.nextAt = t + 4 + Math.random() * 4;
     }
   });
 
-  return (
-    <group ref={groupRef}>
-      <points>
-        <bufferGeometry>
-          <bufferAttribute attach="attributes-position" args={[positions, 3]} />
-          <bufferAttribute attach="attributes-color" args={[colors, 3]} />
-        </bufferGeometry>
-        <pointsMaterial
-          vertexColors
-          size={0.04}
-          transparent
-          opacity={0.9}
-          depthWrite={false}
-          blending={THREE.AdditiveBlending}
-          sizeAttenuation
-        />
-      </points>
-    </group>
-  );
+  return null;
 }
 
-// Camera drift for idle "voyage" feel
-function CameraVoyage() {
-  useFrame(({ camera, clock }) => {
+// ---------------------------------------------------------------------------
+// Camera — replicates the gag-orchestrator's cinematic drift
+// ---------------------------------------------------------------------------
+function CameraDrift() {
+  useFrame(({ camera, clock }, delta) => {
     const t = clock.elapsedTime;
-    camera.position.x = Math.sin(t * 0.1) * 0.5;
-    camera.position.y = Math.cos(t * 0.08) * 0.3;
+    const orbitAngle  = t * 0.015;
+    const orbitRadius = 0.35;
+
+    const targetX = Math.sin(orbitAngle) * orbitRadius + Math.sin(t * 0.16) * 0.24;
+    const targetY = 1.2 + Math.cos(t * 0.2) * 0.25;
+    const targetZ = 7.5 + Math.cos(orbitAngle) * orbitRadius;
+
+    camera.position.x = THREE.MathUtils.damp(camera.position.x, targetX, 1.8, delta);
+    camera.position.y = THREE.MathUtils.damp(camera.position.y, targetY, 1.8, delta);
+    camera.position.z = THREE.MathUtils.damp(camera.position.z, targetZ, 1.8, delta);
     camera.lookAt(0, 0, 0);
   });
   return null;
 }
 
+// ---------------------------------------------------------------------------
+// Main exported canvas
+// ---------------------------------------------------------------------------
 export default function AuthenticSuperbrain() {
   return (
-    <div className="w-full h-full min-h-[420px] lg:min-h-[500px] relative">
+    <div className="w-full h-full min-h-[460px] lg:min-h-[560px] relative">
       <Canvas
-        camera={{ position: [0, 1.5, 9], fov: 48 }}
-        gl={{ antialias: true, alpha: true }}
+        camera={{ position: [0, 1.2, 7.5], fov: 48 }}
+        gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
+        dpr={[1, 2]}
         style={{ background: 'transparent' }}
       >
-        <ambientLight intensity={0.2} />
-        <pointLight position={[5, 5, 5]} intensity={1.5} color="#a855f7" />
-        <pointLight position={[-5, -3, -5]} intensity={0.8} color="#3b82f6" />
-        <pointLight position={[0, -4, 3]} intensity={0.5} color="#ec4899" />
+        {/* Lights */}
+        <ambientLight intensity={0.15} />
+        <pointLight position={[4, 6, 4]}   intensity={2}   color="#a855f7" />
+        <pointLight position={[-4, -3, -4]} intensity={1}   color="#3b82f6" />
+        <pointLight position={[0, -5, 3]}   intensity={0.6} color="#ec4899" />
 
         <Suspense fallback={null}>
-          <CameraVoyage />
+          {/* Uniform master: writes once per frame, shared by all layers */}
+          <UniformMaster />
+          <CameraDrift />
+
+          {/* Layer 1: Knowledge glyph starfield voyaging past the camera */}
           <CosmicBackground />
-          <NervousSystem />
+
+          {/* Layer 2: Accretion disk (the brain's stomach, inflow physics) */}
           <AccretionCore activity={0.85} />
-          <NeuralSparks />
-          <BrainCore />
+
+          {/* Layer 3: Real anatomical brain GLB with Voronoi GLSL cortex,
+              region vertex colors, casing shader, and CorticalSignals fireflies */}
+          <BrainModel uniforms={SCENE_UNIFORMS} />
+
+          {/* Post-processing: bloom to push emissive regions over 1.0 into HDR glow */}
+          <EffectComposer>
+            <Bloom
+              intensity={1.4}
+              luminanceThreshold={0.55}
+              luminanceSmoothing={0.9}
+              mipmapBlur
+            />
+            <ChromaticAberration
+              blendFunction={BlendFunction.NORMAL}
+              offset={[0.0008, 0.0008]}
+            />
+          </EffectComposer>
         </Suspense>
       </Canvas>
     </div>
