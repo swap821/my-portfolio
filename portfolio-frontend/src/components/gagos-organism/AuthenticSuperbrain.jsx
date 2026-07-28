@@ -102,16 +102,17 @@ export default function AuthenticSuperbrain() {
   return (
     <div className="w-full h-full min-h-[460px] lg:min-h-[560px] relative">
       <Canvas
-        camera={{ position: [0, 1.2, 7.5], fov: 48 }}
-        gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
+        camera={{ position: [0, 0.8, 6.2], fov: 42 }}
+        gl={{ antialias: true, alpha: true, powerPreference: 'high-performance', toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1.4 }}
         dpr={[1, 2]}
         style={{ background: 'transparent' }}
       >
-        {/* Lights */}
-        <ambientLight intensity={0.15} />
-        <pointLight position={[4, 6, 4]}   intensity={2}   color="#a855f7" />
-        <pointLight position={[-4, -3, -4]} intensity={1}   color="#3b82f6" />
-        <pointLight position={[0, -5, 3]}   intensity={0.6} color="#ec4899" />
+        {/* Lights — boosted for Voronoi glow visibility */}
+        <ambientLight intensity={0.35} />
+        <pointLight position={[5, 7, 5]}    intensity={4}   color="#c084fc" />
+        <pointLight position={[-5, -4, -4]} intensity={2}   color="#3b82f6" />
+        <pointLight position={[0, -6, 4]}   intensity={1.2} color="#ec4899" />
+        <pointLight position={[0, 8, 2]}    intensity={1.5} color="#e0f2fe" />
 
         <Suspense fallback={null}>
           {/* Uniform master: writes once per frame, shared by all layers */}
@@ -131,14 +132,15 @@ export default function AuthenticSuperbrain() {
           {/* Post-processing: bloom to push emissive regions over 1.0 into HDR glow */}
           <EffectComposer>
             <Bloom
-              intensity={1.4}
-              luminanceThreshold={0.55}
-              luminanceSmoothing={0.9}
+              intensity={2.2}
+              luminanceThreshold={0.3}
+              luminanceSmoothing={0.85}
               mipmapBlur
+              radius={0.8}
             />
             <ChromaticAberration
               blendFunction={BlendFunction.NORMAL}
-              offset={[0.0008, 0.0008]}
+              offset={[0.0012, 0.0012]}
             />
           </EffectComposer>
         </Suspense>
