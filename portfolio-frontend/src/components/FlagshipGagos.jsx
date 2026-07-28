@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import ThreeGagosCore from './ThreeGagosCore';
+import AuthenticSuperbrain from './gagos-organism/AuthenticSuperbrain';
 
 const gagosLogs = [
   "[BOOT] GAGOS Kernel Initialized v0.5.0-alpha",
@@ -102,7 +102,7 @@ const FlagshipGagos = () => {
               Interactive 3D Kernel View (Drag to rotate)
             </div>
             
-            <ThreeGagosCore />
+            <AuthenticSuperbrain />
 
             {/* Floating Labels over 3D Core */}
             <div className="absolute bottom-4 left-4 right-4 z-10 flex justify-between text-[11px] font-mono text-gray-400 bg-black/70 backdrop-blur-md p-3 rounded-xl border border-purple-500/20">
