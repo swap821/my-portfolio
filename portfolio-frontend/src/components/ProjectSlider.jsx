@@ -231,7 +231,7 @@ const ProjectSlider = () => {
           coverflowEffect={{ rotate: 15, stretch: 0, depth: 300, modifier: 1, slideShadows: false }}
           modules={[EffectCoverflow, Pagination, Navigation, Autoplay]}
           onBeforeInit={(swiper) => { swiperRef.current = swiper; }}
-          className="mySwiper !pb-24" 
+          className="mySwiper !pb-10" 
         >
           {projectsList.map((proj, idx) => (
             <SwiperSlide key={idx} className="!w-[320px] sm:!w-[400px] lg:!w-[440px]">

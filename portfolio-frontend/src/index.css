@@ -8,6 +8,7 @@ body, #root {
   background-color: transparent !important;
   min-height: 100vh;
   color: white;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
 }
 
 /* Add this below your @import "tailwindcss"; */

@@ -182,12 +182,14 @@ const Hero = () => {
         
         <motion.h1
           variants={nameContainerVariants}
+          aria-label="Swapnil Kumar."
           className="mb-4 flex justify-center flex-wrap"
         >
           {nameLetters.map((letter, index) => (
             <motion.span
               key={index}
               variants={letterVariants}
+              aria-hidden="true"
               className={`text-6xl md:text-8xl font-extrabold pb-2 ${letter === ' ' ? 'w-4 md:w-6' : ''} text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-purple-300 to-blue-200 animate-kinetic-text drop-shadow-[0_0_15px_rgba(59,130,246,0.4)]`}
               style={{ display: "inline-block" }}
             >
@@ -198,9 +200,9 @@ const Hero = () => {
 
         <motion.h2 
           variants={subtitleVariants}
-          className="text-4xl md:text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-gray-300 to-gray-500 mb-8 drop-shadow-md"
+          className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-gray-200 via-blue-200 to-slate-400 mb-8 drop-shadow-md"
         >
-          I build things for the web.
+          Engineering Sovereign Systems & Living Interfaces.
         </motion.h2>
 
         <motion.div 
