@@ -76,17 +76,20 @@ io.on('connection', async (socket) => {
 
   // Assign random starting position and color
   activeUsers[socket.id] = { x: 0, y: 0, color: generateRandomColor() };
-  io.emit('users-update', activeUsers);
+  // Send full active users list ONLY to the newly connected user
+  socket.emit('users-update', activeUsers);
+  // Broadcast to existing users that a new user joined
+  socket.broadcast.emit('user-joined', { id: socket.id, user: activeUsers[socket.id] });
 
   // Emit initial counts to the newly connected user
   const initialCountsArray = await getReactionCountsArray();
   socket.emit('initial-counts', initialCountsArray);
 
-  // Listen for cursor movements
+  // Listen for cursor movements - emit lightweight delta instead of full state
   socket.on('cursor-move', (position) => {
     if (activeUsers[socket.id]) {
       activeUsers[socket.id] = { ...activeUsers[socket.id], ...position };
-      socket.broadcast.emit('users-update', activeUsers);
+      socket.broadcast.emit('user-moved', { id: socket.id, position });
     }
   });
 
@@ -127,7 +130,7 @@ io.on('connection', async (socket) => {
   socket.on('disconnect', () => {
     console.log(`Visitor disconnected: ${socket.id}`);
     delete activeUsers[socket.id];
-    io.emit('users-update', activeUsers);
+    io.emit('user-left', socket.id);
   });
 });
 

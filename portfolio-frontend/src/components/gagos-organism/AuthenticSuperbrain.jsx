@@ -8,9 +8,6 @@ import BrainModel from './BrainModel';
 import AccretionCore from './AccretionCore';
 import CosmicBackground from './CosmicBackground';
 
-// Pre-warm the GLB loader
-useGLTF.preload('/models/brain.glb');
-
 // ---------------------------------------------------------------------------
 // Shared CognitionUniforms — phase-locked across ALL layers, written once/frame
 // ---------------------------------------------------------------------------
