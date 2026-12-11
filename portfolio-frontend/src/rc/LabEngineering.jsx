@@ -48,10 +48,10 @@ const UNPROVEN = [
 ];
 
 const NOT_CLAIMED = [
-  'Solve model alignment',
-  'Make any autonomous action safe',
-  'Replace frontier models with a small local one',
-  'Be production-ready, or fit for medical, financial or critical control',
+  'to solve model alignment',
+  'to make any autonomous action safe',
+  'to replace frontier models with a small local one',
+  'to be production-ready, or fit for medical, financial or critical control',
 ];
 
 const GATE_ORDER = ['Injection', 'Secret', 'Destructive', 'Network', 'Env change', 'Scope', 'Caution', 'Safe'];
@@ -498,7 +498,7 @@ export default function LabEngineering() {
           </div>
           <div className="lx-claim">
             <p className="lx-claim__no">
-              <b>What it does not claim:</b> {NOT_CLAIMED.join('; ')}.
+              <b>What it does not claim:</b> {NOT_CLAIMED.join(', ')}.
             </p>
             <p className="lx-claim__yes">
               <b>What it does claim:</b> a single-operator prototype showing how powerful, replaceable AI models can be
