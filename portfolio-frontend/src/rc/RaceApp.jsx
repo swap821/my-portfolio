@@ -1,18 +1,20 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
-import { PitWall, TopBar } from './PitWall';
+import { Lobby, TopBar } from './PitWall';
+import Garage from './Garage';
 import Being from './Being';
-import { Foot, Profile, Projects, Radio, Telemetry } from './Sections';
+import { Foot, Office, Radio, Season, Telemetry } from './Sections';
 import RecruiterView from './RecruiterView';
 
 const TeamRadio = lazy(() => import('./TeamRadio'));
 
 const LAPS = [
-  { id: 'pitwall', label: 'Pit wall' },
-  { id: 'gagos', label: 'GAGOS' },
-  { id: 'telemetry', label: 'Telemetry' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'profile', label: 'Profile' },
-  { id: 'radio', label: 'Radio' },
+  { id: 'lobby', label: 'Lobby' },
+  { id: 'garage', label: 'Garage' },
+  { id: 'gagos', label: 'Lab' },
+  { id: 'telemetry', label: 'Lab data' },
+  { id: 'office', label: 'Office' },
+  { id: 'season', label: 'Season' },
+  { id: 'contact', label: 'Contact' },
 ];
 
 function readView() {
@@ -91,11 +93,12 @@ export default function RaceApp() {
         <RecruiterView />
       ) : (
         <main id="main">
-          <PitWall />
+          <Lobby />
+          <Garage />
           <Being />
           <Telemetry />
-          <Projects />
-          <Profile />
+          <Office />
+          <Season />
           <Radio />
         </main>
       )}
