@@ -14,8 +14,7 @@ const sy = (y) => (400 - y) / 150;
 
 const FLAG_COLOURS = { green: '#2fd27a', yellow: '#ffd23f', red: '#ff5a52' };
 const ACCENT = '#b994ff';
-const BODY = '#262a32';
-const DARK = '#15171c';
+const BODY = '#3a3f4a';
 
 /* Side profile of the bodywork, taken from the SVG path. */
 function useShellGeometry() {
@@ -74,7 +73,7 @@ function Wheel({ x, y, r, z, selected, brake }) {
     <group position={[x, y, z]} rotation={[Math.PI / 2, 0, 0]}>
       <mesh castShadow>
         <cylinderGeometry args={[r, r, 0.3, 40]} />
-        <meshStandardMaterial color="#0d0e11" roughness={0.9} />
+        <meshStandardMaterial color="#1c1d22" roughness={0.85} />
       </mesh>
       <Part id={brake ? 'brakes' : 'none'} selected={selected} color="#5a4a86" position={[0, z > 0 ? -0.16 : 0.16, 0]}>
         <cylinderGeometry args={[r * 0.62, r * 0.62, 0.03, 32]} />
@@ -102,7 +101,7 @@ function Car({ selected, lifted, flag }) {
       {[322, 682].map((x) => (
         <mesh key={x} position={[sx(x), sy(366), 0]} castShadow>
           <boxGeometry args={[0.22, 0.48, 0.9]} />
-          <meshStandardMaterial color="#1d2027" metalness={0.6} roughness={0.4} />
+          <meshStandardMaterial color="#2f333c" metalness={0.6} roughness={0.4} />
         </mesh>
       ))}
 
@@ -117,7 +116,7 @@ function Car({ selected, lifted, flag }) {
       {/* floor plank, nose and front wing */}
       <mesh position={[sx(509), sy(314), 0]} castShadow>
         <boxGeometry args={[4.84, 0.1, 1.2]} />
-        <meshStandardMaterial color="#1d2027" metalness={0.4} roughness={0.6} />
+        <meshStandardMaterial color="#2f333c" metalness={0.4} roughness={0.6} />
       </mesh>
       <mesh position={[sx(122), sy(316), 0]} rotation={[0, 0, -Math.PI / 2]} castShadow>
         <coneGeometry args={[0.16, 0.5, 4]} />
@@ -138,7 +137,7 @@ function Car({ selected, lifted, flag }) {
       {/* cockpit tub */}
       <mesh position={[sx(422), sy(277), 0]} castShadow>
         <boxGeometry args={[1.63, 0.33, 0.7]} />
-        <meshStandardMaterial color="#20232a" metalness={0.35} roughness={0.55} />
+        <meshStandardMaterial color="#353a44" metalness={0.35} roughness={0.55} />
       </mesh>
 
       {/* 1: steering wheel */}
@@ -226,25 +225,33 @@ function Car({ selected, lifted, flag }) {
   );
 }
 
-/* Hotspots follow the parts in 3D. They are for pointer users; the parts list
+/* Hotspots sit on the parts in 3D. They are for pointer users; the parts list
    beside the car is the keyboard and screen reader route, as in the SVG. */
-function Hotspots({ selected, onSelect, lifted }) {
-  return PARTS.map((p) => {
-    const y = p.id === 'intake' && !lifted ? sy(p.y) + 0.2 : sy(p.y);
-    return (
-      <Html key={p.id} position={[sx(p.x), y, 0.62]} center zIndexRange={[20, 0]}>
-        <button
-          type="button"
-          tabIndex={-1}
-          aria-hidden="true"
-          className={`rc-hot3d${selected === p.id ? ' on' : ''}`}
-          onClick={() => onSelect(p.id)}
-        >
-          {p.n}
-        </button>
-      </Html>
-    );
-  });
+const HOT = {
+  wheel: [sx(462), sy(246) + 0.14, 0],
+  intake: [sx(627), sy(199) + 0.3, 0],
+  brakes: [sx(232), sy(352), 0.95],
+  flags: [sx(410), sy(240) + 0.14, 0],
+  maps: [sx(549), sy(285), 0.45],
+  engine: [sx(670), sy(261) + 0.4, 0],
+  sensors: [sx(172), sy(290) + 0.12, 0],
+  logger: [sx(372), sy(293), 0.56],
+};
+
+function Hotspots({ selected, onSelect }) {
+  return PARTS.map((p) => (
+    <Html key={p.id} position={HOT[p.id]} center zIndexRange={[20, 0]}>
+      <button
+        type="button"
+        tabIndex={-1}
+        aria-hidden="true"
+        className={`rc-hot3d${selected === p.id ? ' on' : ''}`}
+        onClick={() => onSelect(p.id)}
+      >
+        {p.n}
+      </button>
+    </Html>
+  ));
 }
 
 export default function Garage3D({ selected, onSelect, lifted, flag }) {
@@ -275,17 +282,18 @@ export default function Garage3D({ selected, onSelect, lifted, flag }) {
         frameloop={inView ? 'always' : 'never'}
         dpr={[1, 1.75]}
         shadows
-        camera={{ position: [2.4, 1.9, 5.6], fov: 36 }}
+        camera={{ position: [3.3, 2.3, 7.4], fov: 36 }}
         gl={{ antialias: true, powerPreference: 'high-performance' }}
       >
         <color attach="background" args={['#0f1014']} />
-        <ambientLight intensity={0.45} />
-        <directionalLight position={[3, 6, 4]} intensity={1.6} castShadow shadow-mapSize={[1024, 1024]} />
+        <ambientLight intensity={0.9} />
+        <hemisphereLight args={['#d9d2ff', '#121318', 0.9]} />
+        <directionalLight position={[3, 6, 4]} intensity={2.4} castShadow shadow-mapSize={[1024, 1024]} />
         <spotLight position={[-4, 5, -3]} angle={0.5} penumbra={0.8} intensity={30} color={ACCENT} />
         <pointLight position={[0, 3, 3]} intensity={6} color="#ffffff" />
 
         <Car selected={selected} lifted={lifted} flag={flag} />
-        <Hotspots selected={selected} onSelect={pick} lifted={lifted} />
+        <Hotspots selected={selected} onSelect={pick} />
 
         <ContactShadows position={[0, 0.001, 0]} opacity={0.55} scale={9} blur={2.4} far={2} />
         <gridHelper args={[12, 24, '#23262d', '#181a1f']} position={[0, 0, 0]} />
