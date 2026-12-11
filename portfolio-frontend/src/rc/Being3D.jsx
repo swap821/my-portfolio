@@ -126,7 +126,7 @@ function Seat({ index, seat, selected, lit, onSelect }) {
         <torusGeometry args={[0.13, 0.018, 8, 40]} />
         <meshBasicMaterial color={glow ? (on ? '#7bf5fb' : '#c6f04a') : '#5d5f86'} transparent opacity={glow ? 1 : 0.6} />
       </mesh>
-      <Html center position={[-0.32, 0, 0]} zIndexRange={[20, 0]}>
+      <Html center position={[-0.42, 0, 0]} zIndexRange={[20, 0]}>
         <button
           type="button"
           tabIndex={-1}
@@ -163,9 +163,9 @@ function Organism({ selected, onSelect, lit }) {
     <>
       <PointCloud pos={o.stars} col={starCol} size={0.05} alpha={0.55} />
       <group ref={body}>
-        <PointCloud pos={o.brain.pos} col={o.brain.col} size={0.05} alpha={0.95} />
-        <PointCloud pos={o.spine.pos} col={o.spine.col} size={0.04} alpha={0.85} />
-        <PointCloud pos={o.nerves.pos} col={o.nerves.col} size={0.035} alpha={0.85} />
+        <PointCloud pos={o.brain.pos} col={o.brain.col} size={0.075} alpha={1} />
+        <PointCloud pos={o.spine.pos} col={o.spine.col} size={0.07} alpha={0.95} />
+        <PointCloud pos={o.nerves.pos} col={o.nerves.col} size={0.06} alpha={0.9} />
         {SEATS.map((s, i) => (
           <Seat key={s.id} index={i} seat={s} selected={selected} lit={lit} onSelect={onSelect} />
         ))}
@@ -196,7 +196,7 @@ export default function Being3D({ selected, onSelect, lit, flag }) {
       <Canvas
         frameloop={visible ? 'always' : 'never'}
         dpr={[1, 1.75]}
-        camera={{ position: [-2.7, 0.1, 6.1], fov: 42 }}
+        camera={{ position: [-2.3, 0.3, 5.0], fov: 46 }}
         gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
       >
         <Halo flag={flag} />

@@ -88,7 +88,7 @@ function makeBrain(count, rand) {
       if (z > -0.45) z = -0.45 - rand() * 0.05;
       c = mix(C.cerebellum, C.occipital, rand() * 0.5);
     } else {
-      const fold = 1 + 0.07 * Math.sin(9 * th + 3 * Math.sin(5 * dy)) * Math.cos(8 * dy + 2 * dz) + 0.025 * wobble(dx * 3, dy * 3, dz * 3);
+      const fold = 1 + 0.1 * Math.sin(9 * th + 3 * Math.sin(5 * dy)) * Math.cos(8 * dy + 2 * dz) + 0.025 * wobble(dx * 3, dy * 3, dz * 3);
       x = dx * 0.74 * fold;
       y = dy * 0.6 * fold;
       z = dz * 0.95 * fold;
@@ -134,17 +134,18 @@ function makeSpine(count, rand) {
 
 /* Nerves: quadratic curves that leave the lower spine and fan outwards. */
 export const NERVES = (() => {
+  // Twelve nerves leave the lower spine and fan out all the way round,
+  // like the tentacles of a siphonophore, so the fan reads from any angle.
   const list = [];
-  const pairs = 6;
-  for (let i = 0; i < pairs; i += 1) {
-    const t0 = 0.5 + i * 0.075;
+  const count = 12;
+  for (let i = 0; i < count; i += 1) {
+    const ang = (i / count) * Math.PI * 2 + 0.26;
+    const t0 = 0.5 + (i % 6) * 0.075;
     const start = spineAt(t0);
-    const spread = 0.75 + i * 0.17;
-    for (const side of [-1, 1]) {
-      const end = [side * spread, -1.95 - i * 0.12 + (i % 2) * 0.08, 0.15 + (i % 3) * 0.12];
-      const ctrl = [side * spread * 0.35, start[1] - 0.25, start[2] + 0.1];
-      list.push({ start, ctrl, end });
-    }
+    const spread = 1.0 + (i % 3) * 0.28;
+    const end = [Math.cos(ang) * spread, -2.0 - (i % 4) * 0.14, start[2] + Math.sin(ang) * spread * 0.75];
+    const ctrl = [Math.cos(ang) * spread * 0.3, start[1] - 0.3, start[2] + Math.sin(ang) * spread * 0.22];
+    list.push({ start, ctrl, end });
   }
   return list;
 })();
@@ -185,7 +186,7 @@ function makeStars(count, rand) {
   return pos;
 }
 
-export function makeOrganism({ brain = 2600, spine = 700, perNerve = 110, stars = 500 } = {}) {
+export function makeOrganism({ brain = 5200, spine = 1100, perNerve = 140, stars = 500 } = {}) {
   const rand = rng(821);
   return {
     brain: makeBrain(brain, rand),
