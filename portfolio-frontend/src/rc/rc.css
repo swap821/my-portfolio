@@ -712,7 +712,7 @@ button { font: inherit; color: inherit; }
 @media (prefers-reduced-motion: reduce) { .lx-panel { animation: none; } .lx-block, .lx-order li { transition: none; } }
 
 /* GAGOS cutaway: the whole machine, layer by layer */
-.cx { --cx-go: #2fd27a; --cx-wait: #ffd23f; --cx-stop: #ff5a52; --cx-open: #b06eff; position: relative; overflow: hidden; }
+.cx { --cx-go: #2fd27a; --cx-wait: #ffd23f; --cx-stop: #ff5a52; --cx-open: #b06eff; position: relative; overflow-x: clip; }
 .cx::before {
   content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0.5;
   background-image: linear-gradient(rgba(123, 245, 251, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(123, 245, 251, 0.05) 1px, transparent 1px);
