@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
 import AuthenticSuperbrain from './gagos-organism/AuthenticSuperbrain';
 
-// ─── The Four Constitutional Separations (From README Thesis) ────────────
+// ─── The Four Design Rules (from the README) ────────────
 const CONSTITUTIONAL_SEPARATIONS = [
   {
     num: 'I',
@@ -36,14 +36,14 @@ const CONSTITUTIONAL_SEPARATIONS = [
 
 // ─── Real architecture nodes from aios/ codebase ─────────────────────────
 const ARCH_NODES = [
-  { id: 'input',      label: 'Human Sovereign Directive', sub: 'Natural language purpose & scope', color: '#94a3b8' },
+  { id: 'input',      label: 'Human Request', sub: 'Natural language purpose & scope', color: '#94a3b8' },
   { id: 'clerk',      label: 'Local Clerk (Ollama)',        sub: 'Classify · Redact secrets · Prepare', color: '#a78bfa' },
-  { id: 'council',    label: 'Queen Council (9 Organs)',    sub: 'Parallel deliberation & voting',   color: '#60a5fa' },
+  { id: 'council',    label: 'Review Council (9 checks)',    sub: 'Parallel deliberation & voting',   color: '#60a5fa' },
   { id: 'gateway',    label: 'Security Gateway',           sub: 'GREEN / YELLOW / RED triage',      color: '#34d399' },
   { id: 'cerebellum', label: 'Cerebellum Replay',         sub: '0 LLM calls for verified skills', color: '#f59e0b' },
   { id: 'executor',   label: 'Docker Executor',            sub: 'Isolated workspace · Scope-locked', color: '#f87171' },
   { id: 'verifier',   label: 'pytest Verification',        sub: 'Evidence receipts · ≥80% pass rate',color: '#4ade80' },
-  { id: 'memory',     label: 'Memory & Living Mirror',     sub: 'Provenential skill promotion',     color: '#c084fc' },
+  { id: 'memory',     label: 'Memory with Provenance',     sub: 'Skills promoted only on evidence',     color: '#c084fc' },
 ];
 
 // ─── Real module cards from the actual codebase ───────────────────────────
@@ -56,21 +56,21 @@ const MODULE_CARDS = [
   },
   {
     num: '02', color: '#60a5fa',
-    title: 'Queen Council',
+    title: 'Review Council',
     file: 'council_orchestrator.py · 49KB',
-    desc: '9 permanent specialist organs deliberate in parallel: Security, Memory, Planner, Reflection, Testing, Routing, Critique, Project Understanding, Alignment. Queens constrain work; they hold zero execution authority.',
+    desc: '9 specialist reviewers check each plan in parallel: Security, Memory, Planner, Reflection, Testing, Routing, Critique, Project Understanding, Alignment. Reviewers can block work, but they cannot run anything themselves.',
   },
   {
     num: '03', color: '#34d399',
     title: 'Security Gateway',
     file: 'security/gateway.py',
-    desc: 'Every action is classified GREEN (auto-execute), YELLOW (human approval required), or RED (hard constitutional block). YELLOW halts execution until the human sovereign approves.',
+    desc: 'Every action is classified GREEN (auto-execute), YELLOW (human approval required), or RED (hard constitutional block). YELLOW pauses until a human approves it.',
   },
   {
     num: '04', color: '#f59e0b',
     title: 'Cerebellum Engine',
     file: 'cognition/cerebellum.py · 25KB',
-    desc: 'After an expert workflow is verified 3+ times at ≥80% success rate, it compiles to a local playbook. Executes directly without an LLM call. Sovereignty is earned, not assumed.',
+    desc: 'After an expert workflow is verified 3+ times at ≥80% success rate, it compiles to a local playbook. Executes directly without an LLM call. Automation is earned, not assumed.',
   },
   {
     num: '05', color: '#f87171',
@@ -306,30 +306,44 @@ export default function FlagshipGagos() {
           <div className="flex items-center gap-3 mb-6">
             <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-slate-700/80 text-slate-300 text-[10px] font-mono uppercase tracking-widest shadow-xl">
               <span className="w-2 h-2 rounded-full bg-purple-400 animate-ping" />
-              Sovereign Agentic Operating System
+              Governed agentic runtime
             </span>
             <span className="text-slate-500 text-[11px] font-mono">
-              Research Prototype · v1.0 Thesis
+              Alpha research prototype · solo project since June 2026
             </span>
           </div>
 
           <h2 className="text-5xl sm:text-7xl md:text-8xl font-black tracking-tighter text-white leading-none mb-8">
             GAGOS
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-blue-400 to-emerald-400 ml-4 font-light">
-              AI-OS
+              runtime
             </span>
           </h2>
 
           <div className="relative pl-8 border-l-2 border-purple-500/50 mb-8 bg-slate-950/40 p-6 rounded-r-2xl backdrop-blur-xl border-y border-r border-white/5">
             <span className="absolute -top-6 -left-3 text-7xl text-purple-500/15 font-serif pointer-events-none">“</span>
             <p className="text-lg sm:text-xl md:text-2xl text-slate-200 font-light italic leading-relaxed">
-              Frontier AI intelligence is improving exponentially. The safety and authority infrastructure around it is not. GAGOS solves how humans safely use intelligence greater than their own without surrendering authority.
+              AI models keep getting smarter, but the checks on what they are allowed to do have not kept up. GAGOS is my attempt at that missing layer: the model suggests, and the system decides what actually runs.
             </p>
           </div>
 
           <p className="text-sm sm:text-base text-slate-400 font-mono leading-relaxed max-w-3xl mb-10">
-            A local-first cognitive operating system. A compact Ollama clerk manages context and privacy, cloud models provide replaceable intelligence, and deterministic policies enforce absolute human sovereignty over execution and memory.
+            In plain words: GAGOS sends work to AI models (Claude, Gemini, OpenAI-compatible APIs or a local Ollama model), but nothing they propose runs until a policy gate allows it. Risky steps wait for a human yes, run in a sandbox that can roll back, and are written to a signed, tamper-evident audit log.
           </p>
+
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-10 max-w-3xl">
+            {[
+              { k: '~130K', v: 'lines of Python' },
+              { k: '~180K', v: 'lines of tests' },
+              { k: '3 OS', v: 'CI on Linux, Windows, macOS' },
+              { k: '85%', v: 'coverage gate in CI' },
+            ].map((f) => (
+              <div key={f.v} className="rounded-xl border border-white/10 bg-slate-950/60 backdrop-blur-xl px-4 py-3">
+                <div className="text-xl sm:text-2xl font-bold text-white">{f.k}</div>
+                <div className="text-[11px] font-mono text-slate-400 leading-snug">{f.v}</div>
+              </div>
+            ))}
+          </div>
 
           <div className="flex flex-wrap items-center gap-4">
             <a
@@ -356,7 +370,7 @@ export default function FlagshipGagos() {
       <div className="min-h-screen flex flex-col justify-center px-4 sm:px-8 max-w-[1400px] mx-auto relative z-10 py-24">
         <div className="flex items-center gap-4 mb-12">
           <h3 className="text-xs font-mono font-bold uppercase tracking-[0.3em] text-purple-400">
-            [ 01 ] Constitutional Separations
+            [ 01 ] Four Design Rules
           </h3>
           <div className="h-[1px] flex-1 bg-gradient-to-r from-purple-500/30 via-slate-800 to-transparent" />
         </div>
@@ -457,7 +471,7 @@ export default function FlagshipGagos() {
             <span>Python 3.11</span> · <span>FastAPI</span> · <span>Ollama</span> · <span>Docker Sandbox</span> · <span>Three.js</span> · <span>SQLite</span>
           </div>
           <div>
-            Governed Agentic Guided Operating System · Single-Operator Scale
+            Governed Agentic Guided Operating System · alpha, solo project
           </div>
         </div>
       </div>

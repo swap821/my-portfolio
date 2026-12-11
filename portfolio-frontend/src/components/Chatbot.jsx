@@ -11,52 +11,56 @@ const generateLocalResponse = (userInput) => {
   const knowledgeBase = [
     // --- 1. THE PROJECTS ---
     {
+      keywords: ['gagos', 'agent', 'runtime', 'ai-editor', 'governed', 'flagship'],
+      response: "GAGOS is Swapnil's main project since June 2026: a governed AI agent runtime in Python. Models propose actions, a policy gate decides what runs, risky steps wait for human approval, changes run in a sandbox with rollback, and everything is written to a signed audit log. It has around 130K lines of Python and 180K lines of tests."
+    },
+    {
       id: 'devstore',
       keywords: ['devstore', 'ecommerce', 'e-commerce', 'shop', 'stripe', 'payment'],
-      response: "'DevStore' is Swapnil's full-stack e-commerce platform. He engineered it with secure JWT sessions and a real-time Stripe webhook sync for payment processing, all backed by Node.js and MongoDB.",
-      action: { label: "View DevStore", targetIndex: 0 }
+      response: "DevStore is his full-stack e-commerce app: product listings, a cart drawer and Stripe checkout, built with React, Node.js and MongoDB.",
+      action: { label: "View DevStore", targetIndex: 4 }
     },
     {
       id: 'portal',
       keywords: ['placement', 'portal', 'campus', 'rbac'],
-      response: "His Campus Placement Portal is a Role-Based Access Control (RBAC) system. He optimized the analytics dashboard using advanced MongoDB aggregation pipelines to handle data efficiently.",
-      action: { label: "View Placement Portal", targetIndex: 1 }
+      response: "His Campus Placement Portal uses role-based access control, with an analytics dashboard built on MongoDB aggregation pipelines.",
+      action: null
     },
     {
       id: 'chat',
       keywords: ['chat', 'websocket', 'socket', 'socketio', 'real-time', 'live', 'messaging'],
       response: "For real-time systems, Swapnil built a Live Chat Application using WebSockets (Socket.io). It features instant message delivery and highly optimized React render cycles.",
-      action: { label: "View Live Chat App", targetIndex: 2 }
+      action: { label: "View Live Chat App", targetIndex: 6 }
     },
     {
       id: 'kanban',
       keywords: ['kanban', 'board', 'task', 'drag', 'drop', 'dnd'],
       response: "He developed a Kanban Board using React DnD for drag-and-drop task tracking, focusing heavily on complex, immutable state matrix management.",
-      action: { label: "View Kanban Board", targetIndex: 3 }
+      action: { label: "View Kanban Board", targetIndex: 7 }
     },
     {
       id: 'crypto',
       keywords: ['crypto', 'tracker', 'bitcoin', 'chartjs', 'api', 'coin'],
       response: "His Cryptocurrency Tracker is an API-driven dashboard. He implemented debounced REST API polling to fetch live market data safely and used Chart.js for dynamic visualization.",
-      action: { label: "View Crypto Tracker", targetIndex: 4 }
+      action: { label: "View Crypto Tracker", targetIndex: 5 }
     },
 
     // --- 2. RECRUITER BEHAVIORAL & BACKGROUND ---
     {
       id: 'about',
       keywords: ['about', 'yourself', 'who', 'background', 'intro', 'pitch', 'bio'],
-      response: "Swapnil is a driven Full-Stack MERN Developer currently in his second year of BCA. He specializes in building agency-grade, highly interactive web applications. He bridges the gap between complex backend architectures and premium frontend user experiences."
+      response: "Swapnil is a second-year BCA student at Manipal University Jaipur and a full-stack developer. His main project is GAGOS, an AI agent runtime in Python where risky actions need a policy check or a human yes, and he has also shipped several React and Node.js apps."
     },
     {
       id: 'availability',
       // UPGRADE: Added plurals and variations like 'internships'
       keywords: ['available', 'start', 'timeline', 'when', 'intern', 'internship', 'internships', 'opportunities', 'role', 'roles'],
-      response: "Swapnil is actively seeking remote or hybrid internship opportunities! He is highly dedicated and ready to start contributing to a dynamic engineering team immediately."
+      response: "Swapnil is looking for remote or hybrid software engineering internships and can start soon. The contact section below has the quickest way to reach him."
     },
     {
       id: 'skills',
       keywords: ['skill', 'skills', 'tech', 'stack', 'technologies', 'react', 'node', 'express', 'mongodb', 'mern', 'frontend', 'backend', 'fullstack'],
-      response: "He specializes in the MERN stack (MongoDB, Express, React, Node.js). He is also highly proficient in Tailwind CSS for styling, WebSockets for real-time data, and building scalable REST APIs."
+      response: "He works mostly with React, Node.js, Express and MongoDB on the web side, and Python with FastAPI for GAGOS and his machine learning projects. GAGOS also taught him testing with pytest, CI across Linux, Windows and macOS, and security checks like CodeQL."
     },
     {
       id: 'problem_solving',
@@ -71,7 +75,7 @@ const generateLocalResponse = (userInput) => {
     {
       id: 'goals',
       keywords: ['goal', 'goals', 'future', 'next', 'learn', 'vision'],
-      response: "Swapnil is currently deep-diving into advanced system design and cloud deployments. His goal is to become a highly proficient Senior Full-Stack Engineer who builds systems at scale."
+      response: "His near-term goal is a software engineering internship. Longer term he would love to build software for motorsport, since he follows F1, MotoGP and WRC closely."
     },
     {
       id: 'strengths',
@@ -101,7 +105,7 @@ const generateLocalResponse = (userInput) => {
     {
       id: 'greeting',
       keywords: ['hi', 'hello', 'hey', 'greetings', 'morning', 'afternoon', 'evening', 'sup'],
-      response: "Hello! Feel free to ask me about Swapnil's tech stack, his availability for internships, or ask me to explain any of his projects (like DevStore or the Live Chat app)!"
+      response: "Hello! Ask me about Swapnil's skills, his GAGOS project, any of his apps, or whether he is open to internships."
     }
   ];
 
@@ -158,7 +162,7 @@ const Chatbot = () => {
   const messagesEndRef = useRef(null);
   const inputRef = useRef(null);
 
-  const suggestions = ["Are you looking for internships?", "What is your tech stack?", "Explain DevStore"];
+  const suggestions = ["Are you looking for internships?", "What is your tech stack?", "What is GAGOS?"];
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -225,13 +229,13 @@ const Chatbot = () => {
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             onClick={() => setIsOpen(true)}
-            className="fixed bottom-6 right-6 z-[999] flex items-center gap-2 px-5 py-3 rounded-full bg-blue-600 hover:bg-blue-500 text-white font-bold shadow-[0_0_20px_rgba(37,99,235,0.4)] hover:shadow-[0_0_30px_rgba(37,99,235,0.7)] transition-all border border-blue-400/50 cursor-none"
+            className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-[999] flex items-center gap-2 p-3 sm:px-5 sm:py-3 rounded-full bg-blue-600 hover:bg-blue-500 text-white font-bold shadow-[0_0_20px_rgba(37,99,235,0.4)] hover:shadow-[0_0_30px_rgba(37,99,235,0.7)] transition-all border border-blue-400/50 cursor-none"
             aria-label="Open AI Chatbot"
           >
             <svg className="w-5 h-5 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
             </svg>
-            <span>Ask AI</span>
+            <span className="hidden sm:inline">Ask AI</span>
           </motion.button>
         )}
       </AnimatePresence>

@@ -59,7 +59,7 @@ const Hero = () => {
     }
   };
 
-  const nameLetters = "Swapnil Kumar.".split('');
+  const nameWords = "Swapnil Kumar.".split(' ');
   
   const nameContainerVariants = {
     hidden: { opacity: 0 },
@@ -183,40 +183,40 @@ const Hero = () => {
         <motion.h1
           variants={nameContainerVariants}
           aria-label="Swapnil Kumar."
-          className="mb-4 flex justify-center flex-wrap"
+          className="mb-4 flex justify-center flex-wrap gap-x-4 md:gap-x-6"
         >
-          {nameLetters.map((letter, index) => (
-            <motion.span
-              key={index}
-              variants={letterVariants}
-              aria-hidden="true"
-              className={`text-6xl md:text-8xl font-extrabold pb-2 ${letter === ' ' ? 'w-4 md:w-6' : ''} text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-purple-300 to-blue-200 animate-kinetic-text drop-shadow-[0_0_15px_rgba(59,130,246,0.4)]`}
-              style={{ display: "inline-block" }}
-            >
-              {letter === ' ' ? '\u00A0' : letter}
-            </motion.span>
+          {nameWords.map((word, wordIndex) => (
+            <span key={wordIndex} className="inline-flex whitespace-nowrap" aria-hidden="true">
+              {word.split('').map((letter, index) => (
+                <motion.span
+                  key={index}
+                  variants={letterVariants}
+                  className="text-5xl sm:text-6xl md:text-8xl font-extrabold pb-2 text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-purple-300 to-blue-200 animate-kinetic-text drop-shadow-[0_0_15px_rgba(59,130,246,0.4)]"
+                  style={{ display: "inline-block" }}
+                >
+                  {letter}
+                </motion.span>
+              ))}
+            </span>
           ))}
         </motion.h1>
 
         <motion.h2 
           variants={subtitleVariants}
-          className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-gray-200 via-blue-200 to-slate-400 mb-8 drop-shadow-md"
+          className="text-2xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-gray-200 via-blue-200 to-slate-400 mb-8 drop-shadow-md"
         >
-          Engineering Sovereign Systems & Living Interfaces.
+          Full-stack developer building safe, testable AI tools.
         </motion.h2>
 
         <motion.div 
           variants={descContainerVariants}
-          className="text-gray-300 text-lg md:text-xl max-w-2xl mx-auto leading-relaxed mb-12"
+          className="text-gray-300 text-base sm:text-lg md:text-xl max-w-2xl mx-auto leading-relaxed mb-12"
         >
-          <motion.p variants={lineVariants} className="mb-1">
-            I am a <span className="text-blue-400 font-semibold">Full-Stack Developer</span> specializing in
-          </motion.p>
-          <motion.p variants={lineVariants} className="mb-1">
-            building exceptional, high-performance digital experiences.
+          <motion.p variants={lineVariants} className="mb-2">
+            BCA student at <span className="text-blue-400 font-semibold">Manipal University Jaipur</span>, looking for a software engineering internship.
           </motion.p>
           <motion.p variants={lineVariants}>
-            Currently, I am focused on building scalable <span className="text-blue-400 font-semibold">MERN stack</span> applications.
+            I'm building <span className="text-blue-400 font-semibold">GAGOS</span>, an AI agent runtime in Python where every risky action needs a check or a human yes. I also ship full-stack apps in React and Node.js.
           </motion.p>
         </motion.div>
 
@@ -232,7 +232,7 @@ const Hero = () => {
               whileTap={{ scale: 0.95 }}
               className="group flex items-center gap-3 px-8 py-4 bg-blue-600 hover:bg-blue-500 text-white rounded-lg font-bold transition-colors shadow-[0_0_20px_rgba(37,99,235,0.4)] hover:shadow-[0_0_30px_rgba(37,99,235,0.6)]"
             >
-              Check Out My Projects
+              See My Work
               <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
               </svg>
@@ -260,7 +260,7 @@ const Hero = () => {
             <motion.a 
               variants={buttonVariants}
               href="/Resume.pdf" 
-              download="Resume.pdf"
+              download="Swapnil_Kumar_Resume.pdf"
               whileHover={{ scale: 1.05, y: -2 }}
               whileTap={{ scale: 0.95 }}
               className="flex items-center gap-3 px-8 py-4 bg-transparent hover:bg-white/5 text-blue-400 hover:text-blue-300 border border-blue-500/50 hover:border-blue-400 rounded-lg font-bold transition-colors backdrop-blur-sm shadow-[0_0_10px_rgba(59,130,246,0.1)] hover:shadow-[0_0_20px_rgba(59,130,246,0.3)]"

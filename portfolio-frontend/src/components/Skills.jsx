@@ -22,8 +22,8 @@ const defaultSkillsData = [
       { name: 'Node.js & Express', iconKey: 'Node.js', usage: 'Built scalable backend event loops, REST endpoints, and decoupled API architectures.', projects: [{ name: 'DevStore', targetIndex: 4 }, { name: 'Kanban Board', targetIndex: 7 }] },
       { name: 'Docker & Sandboxing', iconKey: 'Docker', usage: 'Architected isolated execution sandboxes and staged workspace environments.', projects: [{ name: 'GAGOS (AI-Editor)', targetIndex: 'flagship' }] },
       { name: 'WebSockets & Socket.io', iconKey: 'Socket.io', usage: 'Enabled sub-second bi-directional messaging and event broadcasting.', projects: [{ name: 'Live Chat', targetIndex: 6 }] },
-      { name: 'Ollama & Local LLMs', iconKey: 'Ollama', usage: 'Deployed local clerk models for sovereign constitutional intelligence.', projects: [{ name: 'GAGOS (AI-Editor)', targetIndex: 'flagship' }] },
-      { name: 'Frontier Models (Gemini)', iconKey: 'Gemini AI', usage: 'Integrated cloud intelligence for complex reasoning and AI pipelines.', projects: [{ name: 'AI Career Assistant', targetIndex: 0 }, { name: 'GAGOS (AI-Editor)', targetIndex: 'flagship' }] },
+      { name: 'Ollama & Local LLMs', iconKey: 'Ollama', usage: 'Ran local models with Ollama in GAGOS so private data can stay on my machine.', projects: [{ name: 'GAGOS (AI-Editor)', targetIndex: 'flagship' }] },
+      { name: 'Frontier Models (Claude, Gemini)', iconKey: 'Gemini AI', usage: 'Called Claude and Gemini APIs for reasoning and text generation in my AI projects.', projects: [{ name: 'AI Career Assistant', targetIndex: 0 }, { name: 'GAGOS (AI-Editor)', targetIndex: 'flagship' }] },
     ],
   },
   {

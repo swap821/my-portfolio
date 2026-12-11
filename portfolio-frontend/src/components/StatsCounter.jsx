@@ -2,10 +2,10 @@ import { useRef, useEffect, useState } from 'react';
 import { motion, useInView } from 'framer-motion';
 
 const stats = [
-  { value: 5,    suffix: '+', label: 'Projects Built',     icon: '🚀' },
+  { value: 9,    suffix: '',  label: 'Projects Built',     icon: '🚀' },
   { value: 16,   suffix: '+', label: 'Technologies Used',  icon: '⚡' },
   { value: 2,    suffix: '+', label: 'Years of Coding',    icon: '📅' },
-  { value: 1000, suffix: '+', label: 'GitHub Commits',     icon: '💻' },
+  { value: 3000, suffix: '+', label: 'GitHub Contributions (2026)', icon: '💻' },
 ];
 
 function AnimatedNumber({ value, suffix, inView }) {

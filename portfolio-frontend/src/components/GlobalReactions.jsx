@@ -85,7 +85,7 @@ const GlobalReactions = () => {
 
   return (
     // WRAPPER: Aligned to items-start so the badges line up neatly on the left
-    <div className="fixed bottom-4 left-4 md:bottom-6 md:left-6 z-[9999] flex flex-col items-start pointer-events-none">
+    <div className="hidden md:flex fixed bottom-4 left-4 md:bottom-6 md:left-6 z-[9999] flex-col items-start pointer-events-none">
       
       {/* Floating Animation Container */}
       <div className="relative w-full flex justify-start pl-8">

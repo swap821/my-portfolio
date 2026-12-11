@@ -108,11 +108,11 @@ const About = () => {
             {/* High-Contrast Text Blocks — Scroll-linked word reveal */}
             <div className="space-y-6 text-gray-400 text-[17px] leading-relaxed">
               <TextReveal
-                text="I am a second-year BCA student with a deep passion for software development and solving complex problems. My journey into tech has been driven by a relentless curiosity to understand how things work under the hood, leading me to specialize in full-stack MERN development."
+                text="I'm a second-year BCA student at Manipal University Jaipur, studying online from Jamshedpur. I learned full-stack development by shipping real apps in React, Node.js and MongoDB, from a live chat app to a campus placement portal."
                 className="text-gray-400 text-[17px] leading-relaxed"
               />
               <TextReveal
-                text="Beyond just writing code, I strongly believe in the power of clear documentation and building scalable architectures. Whether I am integrating secure payment gateways, designing databases, or managing real-time data flows, I focus on delivering clean, maintainable, and user-centric digital experiences."
+                text="Since June 2026 I've been building GAGOS, an AI agent runtime in Python where every risky action is checked, logged and can be rolled back. It taught me testing, CI and security in a way tutorials never did. Away from the keyboard I follow F1, MotoGP and WRC, and one day I'd love to build software for a race team."
                 className="text-gray-400 text-[17px] leading-relaxed"
               />
             </div>
@@ -124,7 +124,7 @@ const About = () => {
                 <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-blue-500"></span>
               </span>
               <span className="text-sm font-semibold tracking-wide text-gray-300 group-hover:text-white transition-colors">
-                Actively seeking internship & full-time opportunities
+                Open to software engineering internships
               </span>
             </div>
           </motion.div>

@@ -94,7 +94,7 @@ function App() {
 
       {/* LAYER 0: 3D Background & Scroll Effects (Unmounted during Flagship section to preserve WebGL Context) */}
       {showBackground3D && <Background3D />}
-      <ScrollMarquee text="CREATIVE DEVELOPER • FRONTEND ENGINEER • " />
+      <ScrollMarquee text="FULL-STACK DEVELOPER • BUILDING GAGOS • REACT • NODE.JS • PYTHON • " />
       <FloatingShapes />
 
       {/* LAYER 1: Navigation */}
@@ -198,7 +198,8 @@ function App() {
           </motion.div>
 
           <h2 className="app-projects-title">
-            {'Featured '.split('').map((char, i) => (
+            <span style={{ display: 'inline-block', whiteSpace: 'nowrap' }}>
+            {'Featured'.split('').map((char, i) => (
               <motion.span
                 key={`f-${i}`}
                 initial={{ opacity: 0, y: 30 }}
@@ -207,10 +208,11 @@ function App() {
                 transition={{ duration: 0.4, delay: 0.4 + i * 0.04, ease: [0.16, 1, 0.3, 1] }}
                 style={{ display: 'inline-block' }}
               >
-                {char === ' ' ? '\u00A0' : char}
+                {char}
               </motion.span>
             ))}
-            <em>
+            </span>{' '}
+            <em style={{ display: 'inline-block', whiteSpace: 'nowrap' }}>
               {'Projects'.split('').map((char, i) => (
                 <motion.span
                   key={`p-${i}`}
@@ -233,8 +235,8 @@ function App() {
             transition={{ duration: 0.6, delay: 1.1, ease: [0.16, 1, 0.3, 1] }}
             className="app-projects-subtitle"
           >
-            Swipe through some of my favorite recent builds, featuring modern
-            web architectures and real-time integrations.
+            Apps I built while learning full-stack and machine learning. Each
+            card links to the code, and to a live demo where one is running.
           </motion.p>
 
           <ProjectSlider />
