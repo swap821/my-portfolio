@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { PitWall, TopBar } from './PitWall';
-import Garage from './Garage';
+import Being from './Being';
 import { Foot, Profile, Projects, Radio, Telemetry } from './Sections';
 import RecruiterView from './RecruiterView';
 
@@ -8,7 +8,7 @@ const TeamRadio = lazy(() => import('./TeamRadio'));
 
 const LAPS = [
   { id: 'pitwall', label: 'Pit wall' },
-  { id: 'garage', label: 'Garage' },
+  { id: 'gagos', label: 'GAGOS' },
   { id: 'telemetry', label: 'Telemetry' },
   { id: 'projects', label: 'Projects' },
   { id: 'profile', label: 'Profile' },
@@ -92,7 +92,7 @@ export default function RaceApp() {
       ) : (
         <main id="main">
           <PitWall />
-          <Garage />
+          <Being />
           <Telemetry />
           <Projects />
           <Profile />

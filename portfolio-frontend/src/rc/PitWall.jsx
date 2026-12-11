@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { PROFILE, PROJECTS } from './data';
 
 const NAV = [
-  { id: 'garage', label: 'GAGOS' },
+  { id: 'gagos', label: 'GAGOS' },
   { id: 'projects', label: 'Projects' },
   { id: 'profile', label: 'Profile' },
   { id: 'radio', label: 'Contact' },
@@ -84,7 +84,7 @@ export function PitWall() {
             <a className="rc-btn rc-btn--primary" href={PROFILE.resume} download={PROFILE.resumeName}>
               Download resume
             </a>
-            <a className="rc-btn" href="#garage">
+            <a className="rc-btn" href="#gagos">
               See how GAGOS works
             </a>
           </div>
@@ -112,7 +112,7 @@ function TimingTower({ run }) {
       <ol className="rc-tower__list" aria-label="Selected projects">
         {rows.map((p, i) => (
           <li key={p.id} className="rc-row" style={run ? { animationDelay: `${1.3 + i * 0.07}s` } : undefined}>
-            <a href={p.garage ? '#garage' : `#p-${p.id}`}>
+            <a href={p.flagship ? '#gagos' : `#p-${p.id}`}>
               <span className="rc-pos" aria-hidden="true">P{i + 1}</span>
               <span className="rc-row__name">
                 {p.name}

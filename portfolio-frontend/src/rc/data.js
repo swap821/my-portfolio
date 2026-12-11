@@ -34,7 +34,7 @@ export const PROJECTS = [
     code: GAGOS_REPO,
     demo: null,
     hero: true,
-    garage: true,
+    flagship: true,
   },
   {
     id: 'devstore',
@@ -123,52 +123,44 @@ export const PROJECTS = [
   },
 ];
 
-// The Garage: each car part stands for a real GAGOS stage.
-// x and y are hotspot positions in the car drawing (viewBox 1000 x 460).
-export const PARTS = [
+// The GAGOS being: each vertebra on its spine is a seat for one real GAGOS
+// stage, in the order a request travels down from the brain.
+export const SEATS = [
   {
-    id: 'wheel', n: 1, part: 'Steering wheel', gagos: 'Human request and approval',
-    x: 470, y: 238,
-    plain: 'You decide where the car goes. Every job starts with a human request, and anything risky waits for a human yes.',
+    id: 'request', short: 'Human approval', n: 1, gagos: 'Human request and approval', organ: 'Brainstem',
+    plain: 'Every job starts with a human request, and anything risky waits for a human yes. Models suggest, people decide.',
   },
   {
-    id: 'intake', n: 2, part: 'Air intake filter', gagos: 'Local clerk (Ollama)',
-    x: 610, y: 150,
+    id: 'clerk', short: 'Local clerk', n: 2, gagos: 'Local clerk (Ollama)', organ: 'First vertebra',
     plain: 'A local model reads the request first and strips secrets and personal data before anything goes to a cloud model.',
   },
   {
-    id: 'brakes', n: 3, part: 'Brakes', gagos: 'Review council (9 checks)',
-    x: 232, y: 352,
-    plain: 'Nine reviewers check each plan in parallel, such as security, testing and planning. They can stop the car, but they can never drive it.',
+    id: 'council', short: 'Review council', n: 3, gagos: 'Review council (9 checks)', organ: 'Second vertebra',
+    plain: 'Nine reviewers check each plan in parallel, such as security, testing and planning. They can stop a plan, but they can never act on it.',
   },
   {
-    id: 'flags', n: 4, part: 'Flag lights on the dash', gagos: 'Security gateway',
-    x: 410, y: 214,
-    plain: 'Every action gets a flag. Green runs, yellow waits for a human yes, red is blocked outright.',
+    id: 'gateway', short: 'Security gateway', n: 4, gagos: 'Security gateway', organ: 'Third vertebra',
+    plain: 'Every action gets a trust level. Green runs, yellow waits for a human yes, red is blocked outright.',
   },
   {
-    id: 'maps', n: 5, part: 'Engine maps', gagos: 'Cerebellum replay',
-    x: 548, y: 286,
-    plain: 'Once a workflow has passed 3 or more times at 80% or better, it becomes a saved playbook that runs with no model call. Automation is earned.',
-  },
-  {
-    id: 'engine', n: 6, part: 'Sealed engine bay', gagos: 'Docker executor',
-    x: 668, y: 248,
+    id: 'executor', short: 'Docker executor', n: 5, gagos: 'Docker executor', organ: 'Fourth vertebra',
     plain: 'All real work happens in an isolated container, locked to one folder. Every change is hashed so it can be rolled back.',
   },
   {
-    id: 'sensors', n: 7, part: 'Telemetry sensors', gagos: 'pytest verification',
-    x: 168, y: 290,
+    id: 'verify', short: 'Verification', n: 6, gagos: 'pytest verification', organ: 'Fifth vertebra',
     plain: "A model saying \"fixed it\" isn't proof. Tests, file digests and run receipts decide whether work is accepted.",
   },
   {
-    id: 'logger', n: 8, part: 'Data logger', gagos: 'Memory with provenance',
-    x: 372, y: 300,
+    id: 'memory', short: 'Memory', n: 7, gagos: 'Memory with provenance', organ: 'Sixth vertebra',
     plain: 'Facts and skills are kept with where they came from. A skill that keeps failing checks gets demoted.',
+  },
+  {
+    id: 'replay', short: 'Cerebellum replay', n: 8, gagos: 'Cerebellum replay', organ: 'Seventh vertebra',
+    plain: 'Once a workflow has passed 3 or more times at 80% or better, it becomes a saved playbook that runs with no model call. Automation is earned.',
   },
 ];
 
-// Illustrative actions for the flag demo. These show GAGOS's rules,
+// Illustrative actions for the trust demo. These show GAGOS's rules,
 // they are not a recording of a live run.
 export const ACTIONS = [
   {

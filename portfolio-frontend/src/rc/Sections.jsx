@@ -91,7 +91,7 @@ function Links({ p }) {
 }
 
 export function Projects() {
-  const heroes = PROJECTS.filter((p) => p.hero && !p.garage);
+  const heroes = PROJECTS.filter((p) => p.hero && !p.flagship);
   const others = PROJECTS.filter((p) => !p.hero);
   return (
     <section id="projects" className="rc-section" aria-labelledby="rc-proj-h">
