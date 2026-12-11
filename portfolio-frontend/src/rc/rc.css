@@ -885,7 +885,7 @@ button { font: inherit; color: inherit; }
 .gx-branch__surface rect { fill: rgba(13, 14, 19, 0.88); stroke: rgba(123, 245, 251, 0.32); }
 .gx-branch.is-focus .gx-branch__surface rect { stroke: var(--gx-cyan); stroke-width: 1.4; }
 .gx-branch__surface .k { font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.08em; text-transform: uppercase; fill: var(--gx-ink-3); }
-.gx-branch__surface .t { font-family: var(--font-body); font-size: 14px; font-weight: 600; fill: #f2f3f7; }
+.gx-branch__surface .t { font-family: var(--font-body); font-size: 15px; font-weight: 600; fill: #f2f3f7; }
 .gx-bead { fill: #e9fbff; }
 .gx-receipt { fill: #54f0a0; animation: gx-materialise 0.3s var(--ease) both; }
 

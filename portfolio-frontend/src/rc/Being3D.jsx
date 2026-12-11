@@ -40,11 +40,11 @@ const fieldVert = /* glsl */ `
     float breath = 1.0 + 0.012 * sin(uTime * 0.9) * (1.0 - uHold);
     vec3 p = mix(position * breath + scatter(seed), position * breath, k);
     float near = exp(-distance(position, uTarget) * 1.25);
-    vColor = color * (1.0 + uAttention * 1.6 * near) * mix(1.0, 0.55, uHold);
+    vColor = color * (1.0 + uAttention * 0.8 * near) * mix(1.0, 0.55, uHold);
     vTw = 1.0 - 0.3 * (1.0 - uHold * 0.75) * (0.5 - 0.5 * sin(uTime * 1.6 + seed * 40.0));
     vK = k;
     vec4 mv = modelViewMatrix * vec4(p, 1.0);
-    gl_PointSize = uSize * (300.0 / -mv.z) * (1.0 + uAttention * 0.7 * near);
+    gl_PointSize = uSize * (300.0 / -mv.z) * (1.0 + uAttention * 0.4 * near);
     gl_Position = projectionMatrix * mv;
   }
 `;
@@ -199,7 +199,7 @@ function Membrane({ life, tint }) {
     if (!u) return;
     target.set(tint);
     u.uColor.value.lerp(target, Math.min(1, dt * 4));
-    u.uStrength.value = life.current.membrane * 0.9;
+    u.uStrength.value = life.current.membrane * 0.6;
     u.uTime.value = clock.elapsedTime;
   });
   return (
