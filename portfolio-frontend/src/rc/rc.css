@@ -574,7 +574,7 @@ button { font: inherit; color: inherit; }
 
 .lx-bench { margin-top: 28px; display: grid; border-radius: 20px; border: 1px solid var(--gx-border); background: rgba(8, 9, 13, 0.7); overflow: hidden; }
 @media (min-width: 980px) { .lx-bench { grid-template-columns: 290px 1fr; } }
-.lx-tabs { display: flex; gap: 6px; padding: 12px; overflow-x: auto; border-bottom: 1px solid var(--gx-border); scrollbar-width: none; }
+.lx-tabs { position: relative; display: flex; gap: 6px; padding: 12px; overflow-x: auto; border-bottom: 1px solid var(--gx-border); scrollbar-width: none; }
 @media (min-width: 980px) { .lx-tabs { flex-direction: column; border-bottom: 0; border-right: 1px solid var(--gx-border); padding: 16px; } }
 .lx-tab { display: flex; gap: 12px; align-items: baseline; text-align: left; flex: 0 0 auto; padding: 12px 14px; border-radius: 12px; border: 1px solid transparent; background: transparent; color: var(--gx-ink-2); font: inherit; cursor: pointer; transition: background 0.2s, border-color 0.2s, color 0.2s; }
 .lx-tab:hover { background: rgba(255, 255, 255, 0.04); color: #f2f3f7; }

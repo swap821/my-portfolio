@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { GAGOS_REPO } from './data';
 
 /* The GAGOS engineering brief. Every claim here comes from the ai-editor
@@ -333,6 +333,15 @@ export default function LabEngineering() {
   const [active, setActive] = useState(SYSTEMS[0].id);
   const sys = SYSTEMS.find((s) => s.id === active);
   const Demo = sys.Demo;
+  const tabsRef = useRef(null);
+
+  // On phones the tabs scroll sideways: keep the chosen one in view.
+  useEffect(() => {
+    const strip = tabsRef.current;
+    const tab = strip?.querySelector('[aria-selected="true"]');
+    if (!strip || !tab || strip.scrollWidth <= strip.clientWidth) return;
+    strip.scrollTo({ left: tab.offsetLeft - 12, behavior: 'smooth' });
+  }, [active]);
 
   return (
     <section id="gagos-engineering" className="rc-section gx lx" aria-labelledby="lx-h">
@@ -357,7 +366,7 @@ export default function LabEngineering() {
         </ul>
 
         <div className="lx-bench">
-          <div className="lx-tabs" role="tablist" aria-label="GAGOS systems">
+          <div className="lx-tabs" role="tablist" ref={tabsRef} aria-label="GAGOS systems">
             {SYSTEMS.map((s, i) => (
               <button
                 key={s.id}
