@@ -198,16 +198,17 @@ function Car({ selected, lifted, flag }) {
       <group ref={shellRef}>
         <mesh geometry={shell}>
           <meshPhysicalMaterial
-            color="#b994ff"
+            color={lifted ? '#b994ff' : '#2a2e38'}
             transparent
-            opacity={lifted ? 0.08 : 0.9}
-            roughness={0.25}
-            metalness={0.2}
-            clearcoat={0.6}
+            opacity={lifted ? 0.08 : 0.96}
+            roughness={0.3}
+            metalness={0.5}
+            clearcoat={1}
+            clearcoatRoughness={0.2}
             side={THREE.DoubleSide}
             depthWrite={!lifted}
           />
-          <Edges threshold={20} color="#9aa0aa" />
+          <Edges threshold={20} color={lifted ? '#9aa0aa' : '#b994ff'} />
         </mesh>
         {/* rear wing */}
         <mesh position={[sx(894), sy(204), 0]} rotation={[0, 0, 0.12]} castShadow>
