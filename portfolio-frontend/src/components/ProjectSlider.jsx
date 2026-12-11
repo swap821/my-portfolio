@@ -14,20 +14,20 @@ import 'swiper/css/navigation';
 const defaultProjects = [
   { 
     title: "AI Career Assistant", 
-    desc: "An AI-powered resume and career optimization platform featuring Magic UI Bento Grids and interactive skill modeling.",
+    desc: "Matches a resume against a job description, scores the skill fit and suggests improvements using an LLM.",
     spotlights: [
-      "Magic UI Bento Grid and cyber particle aesthetics",
-      "Asynchronous resume processing and job matching algorithms"
+      "Skill extraction with spaCy and semantic matching with sentence-transformers",
+      "Improvement suggestions generated with Claude on AWS Bedrock"
     ],
     tech: [
-      { name: "React", percent: 45.0, usage: "Frontend SPA interface" },
-      { name: "Magic UI", percent: 25.0, usage: "Bento Grid & Particle components" },
-      { name: "Python", percent: 20.0, usage: "Backend parsing pipeline" },
-      { name: "FastAPI", percent: 10.0, usage: "Async REST API endpoints" }
+      { name: "Python", percent: 40.0, usage: "Parsing and matching pipeline" },
+      { name: "Flask", percent: 25.0, usage: "Backend REST endpoints" },
+      { name: "NLP", percent: 20.0, usage: "spaCy and sentence-transformers" },
+      { name: "React", percent: 15.0, usage: "Frontend interface" }
     ],
     github: "https://github.com/swap821/ai-career-assistant",
-    demo: "https://ai-career-assistant.vercel.app",
-    image: "/projects/placement.png" 
+    demo: null,
+    image: null 
   },
   { 
     title: "Face Emotion Detector", 
@@ -43,12 +43,12 @@ const defaultProjects = [
       { name: "Framer Motion", percent: 15.0, usage: "Spring physics motion effects" }
     ],
     github: "https://github.com/swap821/face-emotion-detector",
-    demo: "https://face-emotion-detector.vercel.app",
-    image: "/projects/chat.png" 
+    demo: null,
+    image: null 
   },
   { 
     title: "ML Student Predictor", 
-    desc: "Predictive analytics engine estimating academic performance using Scikit-Learn with async offloading.",
+    desc: "Predicts a student's exam score from study habits with a Scikit-Learn model behind a FastAPI backend.",
     spotlights: [
       "Non-blocking asyncio.to_thread inference execution",
       "Magic UI NumberTicker for dynamic score counter reveals"
@@ -60,14 +60,14 @@ const defaultProjects = [
       { name: "Framer Motion", percent: 10.0, usage: "Animated ticker displays" }
     ],
     github: "https://github.com/swap821/ml-student-predictor",
-    demo: "https://ml-student-predictor.vercel.app",
-    image: "/projects/kanban.png" 
+    demo: null,
+    image: null 
   },
   { 
     title: "Sentiment Analysis App", 
-    desc: "High-throughput NLP text and CSV batch analyzer with real-time sentiment scoring and animated visual cards.",
+    desc: "NLP app that scores the sentiment of single texts or whole CSV files and shows the results as animated cards.",
     spotlights: [
-      "Optimized CSV batch processing event loop",
+      "Batch scoring for uploaded CSV files",
       "Framer Motion scale and reveal result pop-ins"
     ],
     tech: [
@@ -77,14 +77,14 @@ const defaultProjects = [
       { name: "Framer Motion", percent: 10.0, usage: "Result reveal animations" }
     ],
     github: "https://github.com/swap821/sentiment-analysis-app",
-    demo: "https://sentiment-analysis-app.vercel.app",
-    image: "/projects/crypto.png" 
+    demo: null,
+    image: null 
   },
   { 
     title: "DevStore E-Commerce", 
-    desc: "Full-stack e-commerce platform with real-time Stripe webhooks and smooth animated cart drawer transitions.",
+    desc: "Full-stack store with product listings, a cart drawer and Stripe checkout.",
     spotlights: [
-      "Engineered real-time Stripe webhook sync",
+      "Stripe checkout with webhook order updates",
       "Framer Motion spring physics for cart drawer"
     ],
     tech: [
@@ -99,7 +99,7 @@ const defaultProjects = [
   },
   { 
     title: "Crypto Tracker", 
-    desc: "API-driven financial dashboard featuring Lenis smooth scrolling and resilient mock fallback mechanisms.",
+    desc: "Live crypto price dashboard with charts, smooth scrolling and a fallback when the price API hits its rate limit.",
     spotlights: [
       "Integrated Lenis smooth scroll engine",
       "Resilient CoinGecko API rate-limit fallbacks"
@@ -118,7 +118,7 @@ const defaultProjects = [
     title: "Live Chat App", 
     desc: "Real-time WebSocket chat room with instant message delivery and Framer Motion spring pop-in bubbles.",
     spotlights: [
-      "Sub-second WebSocket message broadcasting",
+      "Instant message broadcast to everyone in the room with Socket.io",
       "Framer Motion spring physics for incoming chat bubbles"
     ],
     tech: [
@@ -133,9 +133,9 @@ const defaultProjects = [
   },
   { 
     title: "Kanban Board", 
-    desc: "Productivity board with glassmorphic columns, drag-and-drop state matrix, and decoupled Render API resilience.",
+    desc: "Task board with drag-and-drop columns, backed by a Node.js and MongoDB API.",
     spotlights: [
-      "Decoupled backend database connection strategy",
+      "Separate Express API with MongoDB storage",
       "Framer Motion staggered column reveals"
     ],
     tech: [
@@ -160,7 +160,6 @@ const TechPill = ({ t, hoverTheme = false }) => (
       <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: techColors[t.name] || techColors.Default }}></span>
       {techIcons[t.name] || techIcons.Default}
       <span className="whitespace-nowrap">{t.name}</span>
-      <span className="text-gray-400 font-medium ml-0.5">{t.percent}%</span>
     </span>
     
     {/* UPGRADE: Tooltips are disabled on mobile (hidden lg:block) so they don't get stuck on screen */}
@@ -257,7 +256,7 @@ const ProjectSlider = () => {
                       <div className="absolute -top-6 -right-2 text-[12rem] font-black text-white/[0.02] select-none transition-transform duration-700 lg:group-hover:scale-105">
                         0{idx + 1}
                       </div>
-                      {isActive && (
+                      {isActive && proj.image && (
                         <>
                           {/* UPGRADE: On mobile, background image stays at 15% opacity so it looks premium without needing hover */}
                           <div className="absolute inset-0 bg-cover bg-center transition-transform duration-700 scale-100 lg:group-hover:scale-110 opacity-15 lg:opacity-0 lg:group-hover:opacity-100" style={{ backgroundImage: `url(${proj.image})` }}></div>
@@ -292,20 +291,17 @@ const ProjectSlider = () => {
                         {isActive && (
                           <div className="flex gap-3 mb-5 lg:hidden z-30 relative">
                             <a href={proj.github} target="_blank" rel="noreferrer" className="flex-1 py-3 bg-black/60 border border-gray-600 text-white text-xs font-semibold rounded-xl text-center shadow-lg active:scale-95 transition-all">
-                              GitHub
+                              {proj.demo ? 'GitHub' : 'View Code on GitHub'}
                             </a>
+                            {proj.demo && (
                             <a href={proj.demo} target="_blank" rel="noreferrer" className="flex-1 py-3 bg-blue-600 text-white text-xs font-bold rounded-xl text-center shadow-[0_0_15px_rgba(37,99,235,0.5)] active:scale-95 transition-all">
                               Live Demo
                             </a>
+                            )}
                           </div>
                         )}
 
                         <div className="mt-auto pt-4 border-t border-gray-800/80">
-                          <div className="flex h-1.5 w-full rounded-full overflow-hidden mb-3 bg-gray-800">
-                            {proj.tech.map((t, i) => (
-                              <div key={i} style={{ width: `${t.percent}%`, backgroundColor: techColors[t.name] || techColors.Default }} />
-                            ))}
-                          </div>
                           <div className="flex flex-wrap gap-2">
                             {proj.tech.map((t, i) => <TechPill key={i} t={t} />)}
                           </div>
@@ -317,11 +313,6 @@ const ProjectSlider = () => {
                         <div className="hidden lg:flex absolute inset-0 flex-col h-full justify-between p-6 opacity-0 group-hover:opacity-100 transition-all duration-500 group-hover:pointer-events-auto z-30">
                           
                           <div>
-                            <div className="flex h-1.5 w-full rounded-full overflow-hidden mb-3 bg-gray-800 shadow-xl -translate-y-2 group-hover:translate-y-0 transition-transform duration-500">
-                              {proj.tech.map((t, i) => (
-                                <div key={i} style={{ width: `${t.percent}%`, backgroundColor: techColors[t.name] || techColors.Default }} />
-                              ))}
-                            </div>
                             <div className="flex flex-wrap justify-center gap-2 -translate-y-2 group-hover:translate-y-0 transition-transform duration-500">
                               {proj.tech.map((t, i) => <TechPill key={`hover-${i}`} t={t} hoverTheme={true} />)}
                             </div>
@@ -333,9 +324,11 @@ const ProjectSlider = () => {
                               <a href={proj.github} target="_blank" rel="noreferrer" className="px-5 py-2.5 bg-black/60 border border-gray-400 hover:border-white text-white text-sm font-semibold rounded-full transition-all hover:bg-white/20 shadow-xl cursor-none">
                                 GitHub Repo
                               </a>
+                              {proj.demo && (
                               <a href={proj.demo} target="_blank" rel="noreferrer" className="px-5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white text-sm font-bold rounded-full shadow-[0_0_20px_rgba(37,99,235,0.8)] transition-all hover:scale-105 cursor-none">
                                 Live Demo
                               </a>
+                              )}
                             </div>
                           </div>
                         </div>
