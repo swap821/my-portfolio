@@ -202,3 +202,21 @@ export const toHex = (c) =>
   `#${c
     .map((v) => Math.round(Math.min(1, Math.max(0, v)) * 255).toString(16).padStart(2, '0'))
     .join('')}`;
+
+/* Branches: when a seat opens a surface, a nerve grows out of its vertebra
+   and hangs with a slight downward sag, like a root, to where the surface
+   materialises. Endpoints fan out so surfaces never stack on each other. */
+const BRANCH_END = {
+  1: [1.2, 0.72, 0.4],
+  2: [1.45, 0.06, 0.5],
+  4: [1.35, -0.66, 0.45],
+  5: [1.15, -1.34, 0.4],
+};
+export const branchEnd = (seat) => BRANCH_END[seat] || [1.5, spineAt(SEAT_T[seat])[1], 0.4];
+export function branchPoint(seat, t) {
+  const a = seatPoint(seat);
+  const b = branchEnd(seat);
+  const c = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2 - 0.34, (a[2] + b[2]) / 2];
+  const u = 1 - t;
+  return [0, 1, 2].map((k) => u * u * a[k] + 2 * u * t * c[k] + t * t * b[k]);
+}
