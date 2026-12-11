@@ -3,7 +3,7 @@ import { Canvas, useFrame } from '@react-three/fiber';
 import { Float, MeshDistortMaterial, OrbitControls } from '@react-three/drei';
 import * as THREE from 'three';
 
-const LocalClerkNode = () => {
+export const LocalClerkNode = () => {
   const meshRef = useRef();
 
   useFrame(({ clock }) => {
@@ -31,7 +31,7 @@ const LocalClerkNode = () => {
   );
 };
 
-const QueenCouncilRings = () => {
+export const QueenCouncilRings = () => {
   const ring1Ref = useRef();
   const ring2Ref = useRef();
 

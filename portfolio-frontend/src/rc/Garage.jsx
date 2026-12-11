@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { Component, Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { ACTIONS, GAGOS_REPO, PARTS } from './data';
 
 const FLAG_COLOURS = { green: '#2fd27a', yellow: '#ffd23f', red: '#ff5a52' };
@@ -7,6 +7,45 @@ const FLAG_WORDS = {
   yellow: 'YELLOW: waits for a human yes',
   red: 'RED: blocked',
 };
+
+const Garage3D = lazy(() => import('./Garage3D'));
+
+function hasWebGL() {
+  try {
+    const c = document.createElement('canvas');
+    return Boolean(c.getContext('webgl2') || c.getContext('webgl'));
+  } catch {
+    return false;
+  }
+}
+
+/* The 3D car loads only on wide screens with motion allowed and WebGL.
+   Phones, reduced motion and old devices keep the light SVG drawing. */
+function useThreeD() {
+  const [ok, setOk] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia?.('(min-width: 1024px) and (prefers-reduced-motion: no-preference)');
+    if (!mq) return undefined;
+    const check = () => setOk(mq.matches && hasWebGL());
+    check();
+    mq.addEventListener?.('change', check);
+    return () => mq.removeEventListener?.('change', check);
+  }, []);
+  return ok;
+}
+
+class StageBoundary extends Component {
+  constructor(props) {
+    super(props);
+    this.state = { failed: false };
+  }
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  render() {
+    return this.state.failed ? this.props.fallback : this.props.children;
+  }
+}
 
 function prefersLessMotion() {
   return typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -221,11 +260,12 @@ function FlagDemo({ flag, setFlag }) {
   );
 }
 
-export default function Garage({ showpiece }) {
+export default function Garage() {
   const [selected, setSelected] = useState(PARTS[0].id);
   const [lifted, setLifted] = useState(true);
   const [flag, setFlag] = useState(null);
   const part = PARTS.find((p) => p.id === selected);
+  const threeD = useThreeD();
 
   return (
     <section id="garage" className="rc-section rc-garage" aria-labelledby="rc-garage-h">
@@ -242,9 +282,17 @@ export default function Garage({ showpiece }) {
           <div className="rc-bay__lamp" aria-hidden="true" />
           <div className="rc-bay__grid">
             <div className="rc-bay__stage">
-              {showpiece || (
-                <CarDrawing selected={selected} onSelect={setSelected} lifted={lifted} flag={flag} />
-              )}
+              {(() => {
+                const flat = <CarDrawing selected={selected} onSelect={setSelected} lifted={lifted} flag={flag} />;
+                if (!threeD) return flat;
+                return (
+                  <StageBoundary fallback={flat}>
+                    <Suspense fallback={flat}>
+                      <Garage3D selected={selected} onSelect={setSelected} lifted={lifted} flag={flag} />
+                    </Suspense>
+                  </StageBoundary>
+                );
+              })()}
               <div style={{ display: 'flex', gap: 10, padding: '4px 8px 10px', flexWrap: 'wrap' }}>
                 <button type="button" className="rc-btn rc-btn--sm" onClick={() => setLifted((v) => !v)}>
                   {lifted ? 'Put the bodywork back' : 'Lift the bodywork'}
