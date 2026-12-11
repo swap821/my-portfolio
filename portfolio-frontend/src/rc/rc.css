@@ -665,4 +665,48 @@ button { font: inherit; color: inherit; }
 .lx-laws li span { font-family: var(--font-mono); font-size: 13px; font-weight: 700; color: var(--gx-cyan); }
 .lx-foot { margin: 22px 0 0; color: var(--gx-ink-2); font-size: 15px; }
 .lx-foot a { color: var(--gx-cyan); }
+/* GAGOS honest state, mission path and status tags */
+.lx-tags { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.lx-tags li { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.03em; padding: 6px 10px; border-radius: 999px; border: 1px solid var(--gx-border); color: var(--gx-ink-2); background: rgba(255, 255, 255, 0.02); }
+.lx-tags li.is-warn { color: #ffd23f; border-color: rgba(255, 210, 63, 0.45); background: rgba(255, 210, 63, 0.06); }
+
+.lx-mission { margin-top: 28px; padding: 22px; border-radius: 20px; border: 1px solid var(--gx-border); background: var(--gx-glass); }
+@media (min-width: 768px) { .lx-mission { padding: 30px; } }
+.lx-rail { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 10px; }
+@media (min-width: 640px) { .lx-rail { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 1100px) { .lx-rail { grid-template-columns: repeat(9, 1fr); gap: 8px; } }
+.lx-rail li { position: relative; display: grid; align-content: start; gap: 4px; padding: 12px; border-radius: 12px; border: 1px solid var(--gx-border); background: rgba(3, 3, 5, 0.6); min-width: 0; }
+@media (min-width: 1100px) {
+  .lx-rail li:not(:last-child)::after { content: ''; position: absolute; right: -9px; top: 22px; width: 10px; height: 2px; background: var(--gx-grad); }
+}
+.lx-rail__n { font-family: var(--font-mono); font-size: 11px; color: var(--gx-cyan); }
+.lx-rail b { font-size: 14px; line-height: 1.25; color: #f2f3f7; }
+.lx-rail p { margin: 0; font-size: 13px; line-height: 1.4; color: var(--gx-ink-2); }
+.lx-rail li.is-open { border-style: dashed; border-color: rgba(255, 210, 63, 0.5); }
+.lx-rail em { font-style: normal; font-family: var(--font-mono); font-size: 11px; color: #ffd23f; }
+
+.lx-truth { margin-top: 28px; padding: 22px; border-radius: 20px; border: 1px solid var(--gx-border); background: rgba(8, 9, 13, 0.7); }
+@media (min-width: 768px) { .lx-truth { padding: 30px; } }
+.lx-truth__cols { margin-top: 18px; display: grid; gap: 14px; }
+@media (min-width: 900px) { .lx-truth__cols { grid-template-columns: 1.15fr 1fr; } }
+.lx-truth__col { padding: 18px; border-radius: 14px; border: 1px solid; min-width: 0; }
+.lx-truth__col.is-proven { border-color: rgba(47, 210, 122, 0.4); background: rgba(47, 210, 122, 0.04); }
+.lx-truth__col.is-open { border-color: rgba(255, 210, 63, 0.4); background: rgba(255, 210, 63, 0.035); }
+.lx-truth__col h4 { margin: 0 0 12px; font-family: var(--font-mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; }
+.lx-truth__col.is-proven h4 { color: #2fd27a; }
+.lx-truth__col.is-open h4 { color: #ffd23f; }
+.lx-truth__col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.lx-truth__col li { position: relative; padding-left: 20px; font-size: 14px; line-height: 1.45; color: #e9ebf3; }
+.lx-truth__col li::before { position: absolute; left: 0; top: 0; font-family: var(--font-mono); font-weight: 700; }
+.lx-truth__col.is-proven li::before { content: '\2713'; color: #2fd27a; }
+.lx-truth__col.is-open li::before { content: '\25CB'; color: #ffd23f; }
+.lx-truth__col code { display: block; margin-top: 3px; font-family: var(--font-mono); font-size: 11.5px; color: var(--gx-ink-3); overflow-wrap: anywhere; }
+.lx-claim { margin-top: 14px; display: grid; gap: 10px; }
+.lx-claim p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--gx-ink-2); padding: 12px 14px; border-radius: 12px; border: 1px solid var(--gx-border); }
+.lx-claim b { color: #f2f3f7; }
+.lx-claim__yes { border-left: 3px solid var(--gx-cyan) !important; }
+
+.lx-mantra { margin: 32px 0 0; padding: 0; text-align: center; display: grid; gap: 2px; }
+.lx-mantra p { margin: 0; font-size: clamp(18px, 2.6vw, 26px); font-weight: 700; line-height: 1.35; color: #f2f3f7; }
+.lx-mantra p:last-child { background: var(--gx-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
 @media (prefers-reduced-motion: reduce) { .lx-panel { animation: none; } .lx-block, .lx-order li { transition: none; } }

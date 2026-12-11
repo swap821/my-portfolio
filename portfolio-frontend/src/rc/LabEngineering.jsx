@@ -2,15 +2,56 @@ import { useEffect, useRef, useState } from 'react';
 import { GAGOS_REPO } from './data';
 
 /* The GAGOS engineering brief. Every claim here comes from the ai-editor
-   repository: the security gateway, scope lock, audit ledger, router, CI and
-   the constitution in its README. The demos show its rules with made-up
-   examples; they are not recordings of a live run. */
+   repository at master e2b35ae (Dec 9, 2026): its code, and the README's
+   "Current Status", "What GAGOS Does Not Claim" and adversarial suite
+   sections. Numbers are pinned to the commit that produced them, as the
+   README asks. The demos show its rules with made-up examples; they are not
+   recordings of a live run. */
+
+const PIN = 'e2b35ae';
 
 const SEPARATIONS = [
   { a: 'Intelligence', b: 'authority', text: 'Models plan and propose. They can never approve themselves.' },
   { a: 'A proposal', b: 'an action', text: 'Real effects need a mission, an exact scope and an approved path.' },
   { a: 'A model saying "done"', b: 'evidence', text: 'Tests, receipts and digests decide what is true.' },
   { a: 'Memory', b: 'truth', text: 'Nothing is trusted until it carries where it came from.' },
+];
+
+// The mission path as the README designs it, cut to its main stages.
+const MISSION = [
+  { n: '01', t: 'You set the goal', d: 'The human declares the goal, the limits and what stays untouched.' },
+  { n: '02', t: 'The clerk briefs', d: 'A small local model classifies the task and prepares a briefing.' },
+  { n: '03', t: 'Privacy decides', d: 'Deterministic policy decides what, if anything, may leave the machine.' },
+  { n: '04', t: 'A model proposes', d: 'A qualified model proposes a plan or a change. It cannot approve it.' },
+  { n: '05', t: 'You approve the scope', d: 'The human approves exact authority, bound to that payload and scope.' },
+  { n: '06', t: 'Workers act in isolation', d: 'Temporary workers run in a staged workspace and return receipts.' },
+  { n: '07', t: 'Evidence decides', d: 'Independent verification checks the result against what was declared.' },
+  { n: '08', t: 'Promote or roll back', d: 'Verified work is promoted. Anything that fails is rejected or rolled back.' },
+  { n: '09', t: 'Learning is earned', d: 'A verified run can become a candidate skill that only the human can switch on.', open: true },
+];
+
+const PROVEN = [
+  { claim: 'Known attacks against every governed boundary stay closed: 486 passed, 0 failed, on commit 9381121.', check: 'pytest tests/adversarial/' },
+  { claim: 'Every production model call goes through one gateway: 74 calls in the real app, all gated.', check: 'tools/model_call_inventory.py' },
+  { claim: 'Container containment holds against a real Docker daemon: 4 passed, 0 skipped, on 9381121.', check: 'test_container_containment_integration.py' },
+  { claim: 'The control plane never holds the Docker socket. Only a private executor service does.', check: 'test_executor_integration.py' },
+  { claim: 'The audit chain rejects a forged key, a stripped signature and total erasure.', check: 'test_audit_key_trust.py' },
+  { claim: 'A ratified constitutional amendment really changes enforced behaviour.', check: 'test_control_consistency.py' },
+];
+
+const UNPROVEN = [
+  'Learning: three pre-registered experiments found no measurable benefit from memory yet, and no harm.',
+  'Skills: none of the 80 candidate skills is active, so no learned skill serves a live task yet.',
+  'Endurance: the nightly endurance job has not produced usable evidence yet.',
+  'Install: backup and restore exist, but a one-command install on a fresh machine does not.',
+  'Independent review: no engineer outside the project has installed it or reproduced its evidence. This is the biggest open claim.',
+];
+
+const NOT_CLAIMED = [
+  'Solve model alignment',
+  'Make any autonomous action safe',
+  'Replace frontier models with a small local one',
+  'Be production-ready, or fit for medical, financial or critical control',
 ];
 
 const GATE_ORDER = ['Injection', 'Secret', 'Destructive', 'Network', 'Env change', 'Scope', 'Caution', 'Safe'];
@@ -242,10 +283,10 @@ function RouterDemo() {
 
 function ProofDemo() {
   const stats = [
-    { v: '8,000+', l: 'test functions' },
-    { v: '3', l: 'operating systems in CI' },
+    { v: '486 / 0', l: 'attack tests passed and failed, on commit 9381121' },
+    { v: '74 / 74', l: 'model calls in the real app that pass the one gateway' },
+    { v: '3', l: 'operating systems in CI on every push' },
     { v: '85%', l: 'coverage gate on the full suite' },
-    { v: '130K', l: 'lines of Python, with 180K of tests' },
   ];
   return (
     <div className="lx-demo">
@@ -258,9 +299,9 @@ function ProofDemo() {
         ))}
       </div>
       <ul className="lx-list">
-        <li>Every push runs the full pytest suite on Ubuntu, Windows and macOS with Python 3.12.</li>
-        <li>Separate jobs scan the code with CodeQL, guard the learning rules and run a nightly check.</li>
-        <li>A model's claim that it fixed something counts for nothing until tests and digests agree.</li>
+        <li>Each attack test reproduces an attack that once worked, at the boundary it beat. If one reopens, CI goes red.</li>
+        <li>It is a regression benchmark, deliberately not an "attack success rate". It can't measure attacks nobody has written yet.</li>
+        <li>Every number here names the commit that produced it, because old test counts are not current truth.</li>
       </ul>
     </div>
   );
@@ -300,6 +341,7 @@ const SYSTEMS = [
       'Each entry hashes the one before it with SHA-256, so one change breaks every link after it.',
       'Each entry is also signed with Ed25519, so even someone with the database cannot forge one.',
       'Secrets are redacted before hashing, and if logging fails the action counts as refused.',
+      'Attack tests prove it rejects a forged key, a stripped signature and total erasure.',
     ],
     Demo: LedgerDemo,
   },
@@ -312,6 +354,7 @@ const SYSTEMS = [
       'Out of the box it is local-first: no task is allowed to leave the machine.',
       'The decision is pure code, so it is unit-tested with mocks and no network.',
       'Learning from past results is built in but stays off unless the operator opts in to cloud.',
+      'Every production model call passes one gateway that records it before it is sent.',
     ],
     Demo: RouterDemo,
   },
@@ -319,11 +362,11 @@ const SYSTEMS = [
     id: 'proof',
     file: '.github/workflows',
     title: 'Proof before trust',
-    hook: 'Tests are the referee, for my own code and for whatever a model writes.',
+    hook: 'A README claim is weaker than a check you can run. Each proven claim names its check.',
     points: [
-      'The suite runs on three operating systems on every push.',
-      'Coverage must stay at 85% or more for the build to pass.',
-      'Security scanning and a nightly run sit beside it.',
+      'Ten attack files, one per boundary, run inside the ordinary test suite.',
+      'The full suite runs on Ubuntu, Windows and macOS, and coverage must stay at 85% or more.',
+      'CodeQL scanning, learning-rule guards and a nightly run sit beside it.',
     ],
     Demo: ProofDemo,
   },
@@ -354,6 +397,13 @@ export default function LabEngineering() {
           happen. The human keeps the final say.
         </p>
 
+        <ul className="lx-tags" aria-label="Where GAGOS stands">
+          <li className="is-warn">Alpha research prototype, not production-ready</li>
+          <li>Single operator, built solo since June 2026</li>
+          <li>Local-first: cloud sending is off by default</li>
+          <li>Apache 2.0</li>
+        </ul>
+
         <ul className="lx-seps" aria-label="The four separations GAGOS is built on">
           {SEPARATIONS.map((s) => (
             <li key={s.a}>
@@ -364,6 +414,26 @@ export default function LabEngineering() {
             </li>
           ))}
         </ul>
+
+        <div className="lx-mission">
+          <div className="lx-law__head">
+            <h3>How a mission is meant to run</h3>
+            <p>
+              The result should never be just "AI edited a file". It should be a known person approving one exact action,
+              with evidence that can be checked and undone.
+            </p>
+          </div>
+          <ol className="lx-rail">
+            {MISSION.map((m) => (
+              <li key={m.n} className={m.open ? 'is-open' : undefined}>
+                <span className="lx-rail__n">{m.n}</span>
+                <b>{m.t}</b>
+                <p>{m.d}</p>
+                {m.open && <em>Still being proven</em>}
+              </li>
+            ))}
+          </ol>
+        </div>
 
         <div className="lx-bench">
           <div className="lx-tabs" role="tablist" ref={tabsRef} aria-label="GAGOS systems">
@@ -397,6 +467,47 @@ export default function LabEngineering() {
           </div>
         </div>
 
+        <div className="lx-truth" aria-labelledby="lx-truth-h">
+          <div className="lx-law__head">
+            <h3 id="lx-truth-h">Honest state</h3>
+            <p>
+              Straight from the project's own README on {PIN}. Green means those exact checks pass, not that a boundary
+              resists attacks nobody has written yet.
+            </p>
+          </div>
+          <div className="lx-truth__cols">
+            <div className="lx-truth__col is-proven">
+              <h4>Proven by a runnable check</h4>
+              <ul>
+                {PROVEN.map((p) => (
+                  <li key={p.check}>
+                    {p.claim}
+                    <code>{p.check}</code>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="lx-truth__col is-open">
+              <h4>Still being proven</h4>
+              <ul>
+                {UNPROVEN.map((u) => (
+                  <li key={u}>{u}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+          <div className="lx-claim">
+            <p className="lx-claim__no">
+              <b>What it does not claim:</b> {NOT_CLAIMED.join('; ')}.
+            </p>
+            <p className="lx-claim__yes">
+              <b>What it does claim:</b> a single-operator prototype showing how powerful, replaceable AI models can be
+              governed through local control, bounded authority, isolation, provenance, verification, recovery and a human
+              veto.
+            </p>
+          </div>
+        </div>
+
         <div className="lx-law">
           <div className="lx-law__head">
             <h3>The constitution</h3>
@@ -411,6 +522,14 @@ export default function LabEngineering() {
             ))}
           </ol>
         </div>
+
+        <blockquote className="lx-mantra">
+          <p>Many models may think.</p>
+          <p>Temporary workers may act.</p>
+          <p>Evidence must return.</p>
+          <p>Learning must be earned.</p>
+          <p>Authority remains with the human.</p>
+        </blockquote>
 
         <p className="lx-foot">
           GAGOS is an alpha research prototype that I build on my own.{' '}

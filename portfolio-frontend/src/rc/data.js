@@ -149,11 +149,11 @@ export const SEATS = [
   },
   {
     id: 'clerk', short: 'Local clerk', n: 2, gagos: 'Local clerk (Ollama)', organ: 'First vertebra',
-    plain: 'A local model reads the request first and strips secrets and personal data before anything goes to a cloud model.',
+    plain: 'A small local model reads the request first, prepares a briefing and routes it. By default nothing leaves the machine, and secrets are redacted before anything may.',
   },
   {
-    id: 'council', short: 'Review council', n: 3, gagos: 'Review council (9 checks)', organ: 'Second vertebra',
-    plain: 'Nine reviewers check each plan in parallel, such as security, testing and planning. They can stop a plan, but they can never act on it.',
+    id: 'council', short: 'Queen council', n: 3, gagos: 'Queen council (8 specialists)', organ: 'Second vertebra',
+    plain: 'Eight permanent specialists, such as planning, security, testing and critique, deliberate on each plan. They can constrain or stop it, but never act on it.',
   },
   {
     id: 'gateway', short: 'Security gateway', n: 4, gagos: 'Security gateway', organ: 'Third vertebra',
@@ -161,7 +161,7 @@ export const SEATS = [
   },
   {
     id: 'executor', short: 'Docker executor', n: 5, gagos: 'Docker executor', organ: 'Fourth vertebra',
-    plain: 'All real work happens in an isolated container, locked to one folder. Every change is hashed so it can be rolled back.',
+    plain: 'Approved work crosses one boundary into an isolated, staged container with no network by default. Results are promoted or rolled back.',
   },
   {
     id: 'verify', short: 'Verification', n: 6, gagos: 'pytest verification', organ: 'Fifth vertebra',
@@ -169,11 +169,11 @@ export const SEATS = [
   },
   {
     id: 'memory', short: 'Memory', n: 7, gagos: 'Memory with provenance', organ: 'Sixth vertebra',
-    plain: 'Facts and skills are kept with where they came from. A skill that keeps failing checks gets demoted.',
+    plain: 'Every memory keeps where it came from, how sure it is and whether it was verified. Nothing becomes trusted on a model\'s word.',
   },
   {
-    id: 'replay', short: 'Cerebellum replay', n: 8, gagos: 'Cerebellum replay', organ: 'Seventh vertebra',
-    plain: 'Once a workflow has passed 3 or more times at 80% or better, it becomes a saved playbook that runs with no model call. Automation is earned.',
+    id: 'replay', short: 'Learned skills', n: 8, gagos: 'Learned skills (still being proven)', organ: 'Seventh vertebra',
+    plain: 'A verified workflow can become a candidate skill, and only a human can switch it on. This is still being proven: no learned skill is active yet.',
   },
 ];
 
@@ -204,8 +204,8 @@ export const TELEMETRY = [
   { value: 180, suffix: 'K', label: 'lines of tests', max: 200 },
   { value: 85, suffix: '%', label: 'coverage gate in CI', max: 100 },
   { value: 3, suffix: '', label: 'operating systems in CI', max: 3 },
-  { value: 9, suffix: '', label: 'review checks per plan', max: 9 },
-  { value: 8000, suffix: '+', label: 'test functions', max: 8000 },
+  { value: 8, suffix: '', label: 'specialists on the council', max: 8 },
+  { value: 486, suffix: '', label: 'attack tests passing, 0 failing', max: 486 },
 ];
 
 export const SKILLS = [
