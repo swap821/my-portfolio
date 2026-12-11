@@ -294,7 +294,7 @@ export default function Being() {
   return (
     <section id="gagos" className="rc-section gx" aria-labelledby="gx-h">
       <div className="rc-wrap">
-        <p className="gx-eyebrow">LAB-00 · The team lab · Main project</p>
+        <p className="gx-eyebrow">LAB-00 · The team lab · My north star</p>
         <h2 id="gx-h" className="rc-h2">GAGOS, the living mind</h2>
         <p className="rc-lead">
           GAGOS is an AI agent runtime I've built on my own in Python since June 2026. It's an alpha research
