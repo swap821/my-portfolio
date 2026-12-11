@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useState } from 'react';
 import { Lobby, TopBar } from './PitWall';
 import Garage from './Garage';
 import Being from './Being';
+import LabEngineering from './LabEngineering';
 import { Foot, Office, Radio, Season, Telemetry } from './Sections';
 import RecruiterView from './RecruiterView';
 
@@ -11,6 +12,7 @@ const LAPS = [
   { id: 'lobby', label: 'Lobby' },
   { id: 'garage', label: 'Garage' },
   { id: 'gagos', label: 'Lab' },
+  { id: 'gagos-engineering', label: 'Lab brief' },
   { id: 'telemetry', label: 'Lab data' },
   { id: 'office', label: 'Office' },
   { id: 'season', label: 'Season' },
@@ -96,6 +98,7 @@ export default function RaceApp() {
           <Lobby />
           <Garage />
           <Being />
+          <LabEngineering />
           <Telemetry />
           <Office />
           <Season />

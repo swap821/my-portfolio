@@ -205,7 +205,7 @@ export const TELEMETRY = [
   { value: 85, suffix: '%', label: 'coverage gate in CI', max: 100 },
   { value: 3, suffix: '', label: 'operating systems in CI', max: 3 },
   { value: 9, suffix: '', label: 'review checks per plan', max: 9 },
-  { value: 3000, suffix: '+', label: 'GitHub contributions in the last year', max: 3000 },
+  { value: 8000, suffix: '+', label: 'test functions', max: 8000 },
 ];
 
 export const SKILLS = [
