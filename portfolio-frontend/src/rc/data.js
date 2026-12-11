@@ -1,0 +1,208 @@
+// Race Control redesign: all site content in one place.
+
+export const PROFILE = {
+  name: 'Swapnil Kumar',
+  role: 'Full-stack developer building safe, testable AI tools.',
+  intro:
+    "I'm a second-year BCA student at Manipal University Jaipur. My main project, GAGOS, is an AI agent runtime in Python where every risky action needs a check or a human yes.",
+  status: 'Open to software engineering internships',
+  location: 'Jamshedpur, India',
+  education: 'BCA (online), Manipal University Jaipur, 2024 to 2027 (expected)',
+  email: 'kumarswapnil82@gmail.com',
+  phone: '+91 80925 13413',
+  phoneHref: 'tel:+918092513413',
+  github: 'https://github.com/swap821',
+  linkedin: 'https://www.linkedin.com/in/swapnil-kumar-73a68a308',
+  resume: '/Resume.pdf',
+  resumeName: 'Swapnil_Kumar_Resume.pdf',
+};
+
+export const GAGOS_REPO = 'https://github.com/swap821/ai-editor';
+
+// Ordered like a timing tower. "status" says what a visitor can open.
+export const PROJECTS = [
+  {
+    id: 'gagos',
+    name: 'GAGOS',
+    short: 'Governed AI agent runtime',
+    status: 'Alpha',
+    stack: ['Python', 'Docker', 'Ollama', 'pytest', 'React'],
+    problem: 'AI agents can run code and change files, and a confident model can still be wrong.',
+    built:
+      'A runtime where models only propose. Every action is sorted green, yellow or red, risky steps wait for a human yes, work runs in an isolated workspace, and each change is logged and can be rolled back.',
+    proof: ['~130K lines of Python', '~180K lines of tests', 'CI on 3 operating systems', '85% coverage gate'],
+    code: GAGOS_REPO,
+    demo: null,
+    hero: true,
+    garage: true,
+  },
+  {
+    id: 'devstore',
+    name: 'DevStore',
+    short: 'Full-stack e-commerce',
+    status: 'Live',
+    stack: ['React', 'Node.js', 'MongoDB', 'Stripe'],
+    problem: 'A store needs listings, a cart and a safe way to take payment.',
+    built: 'Product listings, a cart drawer and Stripe checkout, with a Node.js and MongoDB backend.',
+    code: 'https://github.com/swap821/mini-ecommerce',
+    demo: 'https://mini-ecommerce-six-gold.vercel.app',
+    hero: true,
+  },
+  {
+    id: 'career',
+    name: 'AI Career Assistant',
+    short: 'Resume to job matching',
+    status: 'Code',
+    stack: ['Python', 'Flask', 'spaCy', 'React'],
+    problem: 'Job seekers rarely know how well their resume fits a role.',
+    built:
+      'Matches a resume against a job description, scores the skill fit with spaCy and sentence-transformers, and suggests improvements using Claude on AWS Bedrock.',
+    code: 'https://github.com/swap821/ai-career-assistant',
+    demo: null,
+    hero: true,
+  },
+  {
+    id: 'chat',
+    name: 'Live Chat',
+    short: 'Real-time WebSocket chat',
+    status: 'Live',
+    stack: ['React', 'Socket.io', 'Node.js'],
+    built: 'A real-time chat room with instant message delivery.',
+    code: 'https://github.com/swap821/live-chat-app',
+    demo: 'https://live-chat-app-five-amber.vercel.app',
+  },
+  {
+    id: 'kanban',
+    name: 'Kanban Board',
+    short: 'Drag-and-drop task board',
+    status: 'Live',
+    stack: ['React', 'Node.js', 'MongoDB'],
+    built: 'A task board with drag-and-drop columns, backed by a Node.js and MongoDB API.',
+    code: 'https://github.com/swap821/kanban-project',
+    demo: 'https://kanban-project-gamma-roan.vercel.app',
+  },
+  {
+    id: 'crypto',
+    name: 'Crypto Tracker',
+    short: 'Live price dashboard',
+    status: 'Live',
+    stack: ['React', 'Charts'],
+    built: 'Live crypto prices with charts, and a fallback when the price API hits its rate limit.',
+    code: 'https://github.com/swap821/crypto-tracker',
+    demo: 'https://crypto-tracker-five-eosin.vercel.app',
+  },
+  {
+    id: 'face',
+    name: 'Face Emotion Detector',
+    short: 'Deep learning vision',
+    status: 'Code',
+    stack: ['Python', 'TensorFlow', 'React'],
+    built: 'Recognises facial expressions in real time with a CNN, running inference off the main thread.',
+    code: 'https://github.com/swap821/face-emotion-detector',
+    demo: null,
+  },
+  {
+    id: 'predictor',
+    name: 'ML Student Predictor',
+    short: 'Score prediction API',
+    status: 'Code',
+    stack: ['Python', 'scikit-learn', 'FastAPI'],
+    built: "Predicts a student's exam score from study habits with a scikit-learn model behind FastAPI.",
+    code: 'https://github.com/swap821/ml-student-predictor',
+    demo: null,
+  },
+  {
+    id: 'sentiment',
+    name: 'Sentiment Analysis',
+    short: 'NLP scoring app',
+    status: 'Code',
+    stack: ['Python', 'Flask', 'React'],
+    built: 'Scores the sentiment of single texts or whole CSV files.',
+    code: 'https://github.com/swap821/sentiment-analysis-app',
+    demo: null,
+  },
+];
+
+// The Garage: each car part stands for a real GAGOS stage.
+// x and y are hotspot positions in the car drawing (viewBox 1000 x 460).
+export const PARTS = [
+  {
+    id: 'wheel', n: 1, part: 'Steering wheel', gagos: 'Human request and approval',
+    x: 470, y: 238,
+    plain: 'You decide where the car goes. Every job starts with a human request, and anything risky waits for a human yes.',
+  },
+  {
+    id: 'intake', n: 2, part: 'Air intake filter', gagos: 'Local clerk (Ollama)',
+    x: 610, y: 150,
+    plain: 'A local model reads the request first and strips secrets and personal data before anything goes to a cloud model.',
+  },
+  {
+    id: 'brakes', n: 3, part: 'Brakes', gagos: 'Review council (9 checks)',
+    x: 232, y: 352,
+    plain: 'Nine reviewers check each plan in parallel, such as security, testing and planning. They can stop the car, but they can never drive it.',
+  },
+  {
+    id: 'flags', n: 4, part: 'Flag lights on the dash', gagos: 'Security gateway',
+    x: 410, y: 214,
+    plain: 'Every action gets a flag. Green runs, yellow waits for a human yes, red is blocked outright.',
+  },
+  {
+    id: 'maps', n: 5, part: 'Engine maps', gagos: 'Cerebellum replay',
+    x: 548, y: 286,
+    plain: 'Once a workflow has passed 3 or more times at 80% or better, it becomes a saved playbook that runs with no model call. Automation is earned.',
+  },
+  {
+    id: 'engine', n: 6, part: 'Sealed engine bay', gagos: 'Docker executor',
+    x: 668, y: 248,
+    plain: 'All real work happens in an isolated container, locked to one folder. Every change is hashed so it can be rolled back.',
+  },
+  {
+    id: 'sensors', n: 7, part: 'Telemetry sensors', gagos: 'pytest verification',
+    x: 168, y: 290,
+    plain: "A model saying \"fixed it\" isn't proof. Tests, file digests and run receipts decide whether work is accepted.",
+  },
+  {
+    id: 'logger', n: 8, part: 'Data logger', gagos: 'Memory with provenance',
+    x: 372, y: 300,
+    plain: 'Facts and skills are kept with where they came from. A skill that keeps failing checks gets demoted.',
+  },
+];
+
+// Illustrative actions for the flag demo. These show GAGOS's rules,
+// they are not a recording of a live run.
+export const ACTIONS = [
+  {
+    id: 'read', label: 'Read a file in the project', flag: 'green',
+    steps: ['Clerk checks the request', 'Council reviews the plan', 'Gateway: GREEN'],
+    result: 'Runs straight away inside the sealed workspace, and a receipt is logged.',
+  },
+  {
+    id: 'install', label: 'Install a new package', flag: 'yellow',
+    steps: ['Clerk checks the request', 'Council reviews the plan', 'Gateway: YELLOW'],
+    result: 'Paused. Nothing runs until a human approves it.',
+    approved: 'Approved by you. It runs in the sealed workspace, and the change is hashed so it can be rolled back.',
+    denied: 'Denied by you. Nothing ran, and the decision is logged.',
+  },
+  {
+    id: 'delete', label: 'Delete files outside the project folder', flag: 'red',
+    steps: ['Clerk checks the request', 'Council reviews the plan', 'Gateway: RED'],
+    result: 'Blocked. The scope lock forbids it, and no approval can override a red flag.',
+  },
+];
+
+export const TELEMETRY = [
+  { value: 130, suffix: 'K', label: 'lines of Python in GAGOS', max: 200 },
+  { value: 180, suffix: 'K', label: 'lines of tests', max: 200 },
+  { value: 85, suffix: '%', label: 'coverage gate in CI', max: 100 },
+  { value: 3, suffix: '', label: 'operating systems in CI', max: 3 },
+  { value: 9, suffix: '', label: 'review checks per plan', max: 9 },
+  { value: 3000, suffix: '+', label: 'GitHub contributions in the last year', max: 3000 },
+];
+
+export const SKILLS = [
+  { group: 'Languages', items: ['Python', 'JavaScript', 'TypeScript', 'C and C++'] },
+  { group: 'Frontend', items: ['React', 'Tailwind', 'Framer Motion', 'Three.js'] },
+  { group: 'Backend', items: ['Node.js', 'Express', 'FastAPI', 'Flask', 'Socket.io', 'MongoDB'] },
+  { group: 'AI and ML', items: ['Ollama', 'Claude and Gemini APIs', 'spaCy', 'scikit-learn', 'TensorFlow'] },
+  { group: 'Quality and ops', items: ['pytest', 'GitHub Actions CI', 'Docker', 'Vercel', 'Git'] },
+];
