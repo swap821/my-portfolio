@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { PROFILE, PROJECTS, SKILLS, TELEMETRY } from './data';
+import { DEPARTMENTS, PROFILE, SEASON, SKILLS, TELEMETRY } from './data';
 
 /* ── Telemetry ─────────────────────────────────────────────── */
 function Gauge({ g, on }) {
@@ -61,8 +61,8 @@ export function Telemetry() {
   return (
     <section id="telemetry" className="rc-section" aria-labelledby="rc-tel-h" ref={ref}>
       <div className="rc-wrap">
-        <p className="rc-eyebrow">Telemetry</p>
-        <h2 id="rc-tel-h" className="rc-h2">The numbers behind it</h2>
+        <p className="rc-eyebrow">Lab data · GAGOS</p>
+        <h2 id="rc-tel-h" className="rc-h2">The numbers behind the lab</h2>
         <p className="rc-lead">Measured from the GAGOS repository and my GitHub profile in 2026.</p>
         <div className="rc-gauges">
           {TELEMETRY.map((g) => (
@@ -74,81 +74,26 @@ export function Telemetry() {
   );
 }
 
-/* ── Projects ──────────────────────────────────────────────── */
-function Links({ p }) {
+/* ── Engineering office (skills as departments) ─────────── */
+export function Office() {
+  const byGroup = Object.fromEntries(SKILLS.map((g) => [g.group, g.items]));
   return (
-    <>
-      {p.demo && (
-        <a className="rc-btn rc-btn--sm rc-btn--primary" href={p.demo} target="_blank" rel="noreferrer">
-          Open live demo
-        </a>
-      )}
-      <a className="rc-btn rc-btn--sm" href={p.code} target="_blank" rel="noreferrer">
-        Read the code
-      </a>
-    </>
-  );
-}
-
-export function Projects() {
-  const heroes = PROJECTS.filter((p) => p.hero && !p.flagship);
-  const others = PROJECTS.filter((p) => !p.hero);
-  return (
-    <section id="projects" className="rc-section" aria-labelledby="rc-proj-h">
+    <section id="office" className="rc-section" aria-labelledby="hq-office-h">
       <div className="rc-wrap">
-        <p className="rc-eyebrow">Setup sheets · Other projects</p>
-        <h2 id="rc-proj-h" className="rc-h2">More things I've built</h2>
-        <p className="rc-lead">
-          Apps from learning full-stack and machine learning. Each one links to its code, and to a live demo where one
-          is running.
-        </p>
-
-        <div className="rc-sheets">
-          {heroes.map((p) => (
-            <article key={p.id} id={`p-${p.id}`} className="rc-sheet">
-              <div className="rc-sheet__top">
-                <h3>{p.name}</h3>
-                <span className={`rc-tag rc-tag--${p.status}`}>{p.status === 'Live' ? 'Live demo' : p.status}</span>
-              </div>
-              <dl>
-                {p.problem && (
-                  <div>
-                    <dt>Problem</dt>
-                    <dd>{p.problem}</dd>
-                  </div>
-                )}
-                <div>
-                  <dt>What I built</dt>
-                  <dd>{p.built}</dd>
-                </div>
-              </dl>
-              <ul className="rc-chips" aria-label="Built with">
-                {p.stack.map((s) => (
+        <p className="rc-eyebrow">Engineering office · Skills</p>
+        <h2 id="hq-office-h" className="rc-h2">One person, every department</h2>
+        <p className="rc-lead">A race team splits the work into departments. On my team I run all of them.</p>
+        <div className="hq-depts">
+          {DEPARTMENTS.map((d) => (
+            <div key={d.dept} className="hq-dept">
+              <p className="hq-dept__name rc-mono">{d.dept}</p>
+              <h3>{d.group}</h3>
+              <p className="hq-dept__what">{d.what}</p>
+              <ul className="rc-chips">
+                {(byGroup[d.group] || []).map((s) => (
                   <li key={s}>{s}</li>
                 ))}
               </ul>
-              <div className="rc-sheet__links">
-                <Links p={p} />
-              </div>
-            </article>
-          ))}
-        </div>
-
-        <div className="rc-list">
-          {others.map((p) => (
-            <div key={p.id} id={`p-${p.id}`} className="rc-list__row">
-              <h3>{p.name}</h3>
-              <p>{p.built}</p>
-              <div className="rc-list__links">
-                {p.demo && (
-                  <a className="rc-link" href={p.demo} target="_blank" rel="noreferrer">
-                    Live demo
-                  </a>
-                )}
-                <a className="rc-link" href={p.code} target="_blank" rel="noreferrer">
-                  Code
-                </a>
-              </div>
             </div>
           ))}
         </div>
@@ -157,15 +102,28 @@ export function Projects() {
   );
 }
 
-/* ── Driver profile ───────────────────────────────────────── */
-export function Profile() {
+/* ── Season calendar and team principal ───────────────────── */
+export function Season() {
   return (
-    <section id="profile" className="rc-section" aria-labelledby="rc-prof-h">
+    <section id="season" className="rc-section" aria-labelledby="hq-season-h">
       <div className="rc-wrap">
-        <p className="rc-eyebrow">Driver profile</p>
-        <h2 id="rc-prof-h" className="rc-h2">About me</h2>
+        <p className="rc-eyebrow">Season calendar · About me</p>
+        <h2 id="hq-season-h" className="rc-h2">My season so far</h2>
+        <ol className="hq-season">
+          {SEASON.map((r) => (
+            <li key={r.round} className={r.next ? 'is-next' : undefined}>
+              <span className="hq-season__round rc-mono">
+                {r.round} · {r.when}
+              </span>
+              <h3>{r.title}</h3>
+              <p>{r.text}</p>
+            </li>
+          ))}
+        </ol>
+
         <div className="rc-two">
           <div className="rc-prose">
+            <h3 className="hq-sub">The team principal</h3>
             <p>
               I'm a second-year BCA student at Manipal University Jaipur, studying online from Jamshedpur. I learned
               full-stack development by shipping real apps in React, Node.js and MongoDB.
@@ -174,25 +132,20 @@ export function Profile() {
               Since June 2026 I've been building GAGOS on my own. It taught me testing, CI and security in a way
               tutorials never did, because every risky action has to be checked, logged and possible to roll back.
             </p>
+          </div>
+          <div className="rc-prose">
+            <h3 className="hq-sub">Why a race team</h3>
             <p>
-              Away from the keyboard I follow F1, MotoGP and WRC. One day I'd love to build software for a race team,
-              where data you can trust matters as much as it does in GAGOS.
+              I follow single-seater and endurance racing, from prototypes to GT3. What I love is the engineering: a
+              team builds a car, tests it, reads the data and makes it better every stint.
+            </p>
+            <p>
+              That's how I build software too. One day I'd love to write it for a real race team, where data you can
+              trust matters as much as it does in GAGOS.
             </p>
             <p style={{ color: 'var(--ink)' }}>
               <strong>{PROFILE.status}.</strong> {PROFILE.education}.
             </p>
-          </div>
-          <div className="rc-skillset">
-            {SKILLS.map((g) => (
-              <div key={g.group}>
-                <h3>{g.group}</h3>
-                <ul className="rc-chips">
-                  {g.items.map((s) => (
-                    <li key={s}>{s}</li>
-                  ))}
-                </ul>
-              </div>
-            ))}
           </div>
         </div>
       </div>
@@ -221,9 +174,9 @@ export function Radio() {
   };
 
   return (
-    <section id="radio" className="rc-section" aria-labelledby="rc-radio-h">
+    <section id="contact" className="rc-section" aria-labelledby="rc-radio-h">
       <div className="rc-wrap">
-        <p className="rc-eyebrow">Radio</p>
+        <p className="rc-eyebrow">Join the team · Contact</p>
         <h2 id="rc-radio-h" className="rc-h2">Get in touch</h2>
         <p className="rc-lead">Email is the fastest way to reach me, or send a message here.</p>
         <div className="rc-two">
@@ -288,7 +241,7 @@ export function Foot() {
     <footer className="rc-foot">
       <div className="rc-wrap rc-foot__in">
         <span>© 2026 Swapnil Kumar</span>
-        <span>Built with React and Vite.</span>
+        <span>SK Prototypes · Built with React and Vite.</span>
       </div>
     </footer>
   );

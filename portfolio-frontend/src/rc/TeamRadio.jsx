@@ -189,7 +189,7 @@ const Chatbot = () => {
   const handleProjectRedirect = (target) => {
     setIsOpen(false);
     setTimeout(() => {
-      const id = typeof target === 'string' ? target : 'projects';
+      const id = typeof target === 'string' ? target : 'garage';
       document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }, 300);
   };

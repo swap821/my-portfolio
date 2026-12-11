@@ -1,4 +1,4 @@
-// Race Control redesign: all site content in one place.
+// Team headquarters design: all site content in one place.
 
 export const PROFILE = {
   name: 'Swapnil Kumar',
@@ -19,10 +19,11 @@ export const PROFILE = {
 
 export const GAGOS_REPO = 'https://github.com/swap821/ai-editor';
 
-// Ordered like a timing tower. "status" says what a visitor can open.
+// Ordered like a team entry list. "status" says what a visitor can open.
 export const PROJECTS = [
   {
     id: 'gagos',
+    chassis: 'LAB-00', kind: 'lab', classLabel: 'The lab', color: '#7bf5fb',
     name: 'GAGOS',
     short: 'Governed AI agent runtime',
     status: 'Alpha',
@@ -38,6 +39,8 @@ export const PROJECTS = [
   },
   {
     id: 'devstore',
+    chassis: 'SK-01', kind: 'gt3', classLabel: 'GT3', color: '#ff8a1f',
+    why: 'Built like a GT3 car: a real product that has to work for real users, with payments on board.',
     name: 'DevStore',
     short: 'Full-stack e-commerce',
     status: 'Live',
@@ -50,6 +53,8 @@ export const PROJECTS = [
   },
   {
     id: 'career',
+    chassis: 'SK-02', kind: 'p2', classLabel: 'P2 prototype', color: '#3b8cff',
+    why: 'A P2 prototype: a lighter build that proves an idea fast, here machine learning matching.',
     name: 'AI Career Assistant',
     short: 'Resume to job matching',
     status: 'Code',
@@ -63,6 +68,8 @@ export const PROJECTS = [
   },
   {
     id: 'chat',
+    chassis: 'SK-03', kind: 'single', classLabel: 'Single seater', color: '#b994ff',
+    why: 'A single seater: everything stripped back for one job, raw real-time speed.',
     name: 'Live Chat',
     short: 'Real-time WebSocket chat',
     status: 'Live',
@@ -73,6 +80,8 @@ export const PROJECTS = [
   },
   {
     id: 'kanban',
+    chassis: 'SK-04', kind: 'endurance', classLabel: 'Endurance prototype', color: '#ff4b3e',
+    why: 'An endurance car: built for the long run, planning work across many stints.',
     name: 'Kanban Board',
     short: 'Drag-and-drop task board',
     status: 'Live',
@@ -83,6 +92,8 @@ export const PROJECTS = [
   },
   {
     id: 'crypto',
+    chassis: 'SK-05', kind: 'data', classLabel: 'Data car', color: '#22d3ee',
+    why: 'The data car: it runs to collect numbers, with live prices and charts.',
     name: 'Crypto Tracker',
     short: 'Live price dashboard',
     status: 'Live',
@@ -93,6 +104,8 @@ export const PROJECTS = [
   },
   {
     id: 'face',
+    chassis: 'T-01', kind: 'test', classLabel: 'Test car', color: '#9aa0a6',
+    why: 'A test car for computer vision ideas.',
     name: 'Face Emotion Detector',
     short: 'Deep learning vision',
     status: 'Code',
@@ -103,6 +116,8 @@ export const PROJECTS = [
   },
   {
     id: 'predictor',
+    chassis: 'T-02', kind: 'test', classLabel: 'Test car', color: '#9aa0a6',
+    why: 'A test car for a prediction model behind an API.',
     name: 'ML Student Predictor',
     short: 'Score prediction API',
     status: 'Code',
@@ -113,6 +128,8 @@ export const PROJECTS = [
   },
   {
     id: 'sentiment',
+    chassis: 'T-03', kind: 'test', classLabel: 'Test car', color: '#9aa0a6',
+    why: 'A test car for language scoring.',
     name: 'Sentiment Analysis',
     short: 'NLP scoring app',
     status: 'Code',
@@ -197,4 +214,25 @@ export const SKILLS = [
   { group: 'Backend', items: ['Node.js', 'Express', 'FastAPI', 'Flask', 'Socket.io', 'MongoDB'] },
   { group: 'AI and ML', items: ['Ollama', 'Claude and Gemini APIs', 'spaCy', 'scikit-learn', 'TensorFlow'] },
   { group: 'Quality and ops', items: ['pytest', 'GitHub Actions CI', 'Docker', 'Vercel', 'Git'] },
+];
+
+export const TEAM = { name: 'SK Prototypes', tag: 'Team headquarters' };
+
+// Skills shown as the departments of a race team.
+export const DEPARTMENTS = [
+  { dept: 'Aero', group: 'Frontend', what: 'Shapes what people see and touch.' },
+  { dept: 'Power unit', group: 'Backend', what: 'Makes it go: servers, APIs and data.' },
+  { dept: 'Data and strategy', group: 'AI and ML', what: 'Models that read the data and decide.' },
+  { dept: 'Scrutineering', group: 'Quality and ops', what: 'Checks every car before it runs.' },
+  { dept: 'Workshop', group: 'Languages', what: 'The tools everything is built with.' },
+];
+
+// Milestones shown as rounds of a season. Only dates I know for sure.
+export const SEASON = [
+  { round: 'R1', when: '2024', title: 'Started BCA', text: 'Online, at Manipal University Jaipur.' },
+  { round: 'R2', when: 'Learning laps', title: 'Shipped full-stack apps', text: 'DevStore, Live Chat, Kanban and Crypto Tracker, each one live.' },
+  { round: 'R3', when: 'June 2026', title: 'Started GAGOS', text: 'A governed AI agent runtime, built on my own.' },
+  { round: 'R4', when: '2026', title: '3,000+ contributions', text: 'On GitHub in the last year.' },
+  { round: 'R5', when: 'Next', title: 'Software engineering internship', text: 'Open now. This is the round I want to race next.', next: true },
+  { round: 'R6', when: '2027', title: 'BCA finish', text: 'Expected.' },
 ];
