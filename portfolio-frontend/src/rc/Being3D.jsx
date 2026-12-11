@@ -89,15 +89,19 @@ function Field({ pos, col, size, alpha = 1, delay = 0, life, still = false }) {
   const geom = useMemo(() => geometryFor(pos, col), [pos, col]);
   useEffect(() => () => geom.dispose(), [geom]);
   const uniforms = useMemo(() => fieldUniforms(size, alpha, delay), [size, alpha, delay]);
+  const mat = useRef();
   useFrame(({ clock }) => {
-    uniforms.uTime.value = clock.elapsedTime;
-    uniforms.uAssemble.value = still ? 1 : life.current.assemble;
-    uniforms.uAttention.value = still ? 0 : life.current.attention;
-    uniforms.uHold.value = still ? 0 : life.current.hold;
+    const u = mat.current?.uniforms;
+    if (!u) return;
+    u.uTime.value = clock.elapsedTime;
+    u.uAssemble.value = still ? 1 : life.current.assemble;
+    u.uAttention.value = still ? 0 : life.current.attention;
+    u.uHold.value = still ? 0 : life.current.hold;
   });
   return (
     <points geometry={geom}>
       <shaderMaterial
+        ref={mat}
         vertexShader={fieldVert}
         fragmentShader={fieldFrag}
         transparent
@@ -126,19 +130,23 @@ const glowFrag = /* glsl */ `
 function Halo({ life, tint }) {
   const mesh = useRef();
   const target = useMemo(() => new THREE.Color(), []);
+  const mat = useRef();
   const uniforms = useMemo(() => ({ uColor: { value: new THREE.Color('#7bf5fb') }, uStrength: { value: 0 } }), []);
   useFrame(({ clock, camera }, dt) => {
     if (mesh.current) mesh.current.quaternion.copy(camera.quaternion);
+    const u = mat.current?.uniforms;
+    if (!u) return;
     target.set(tint);
-    uniforms.uColor.value.lerp(target, Math.min(1, dt * 3));
+    u.uColor.value.lerp(target, Math.min(1, dt * 3));
     const l = life.current;
-    uniforms.uStrength.value =
+    u.uStrength.value =
       (0.26 + l.attention * 0.16 + l.membrane * 0.18) * l.assemble + Math.sin(clock.elapsedTime * 0.9) * 0.04 * (1 - l.hold);
   });
   return (
     <mesh ref={mesh} position={[BRAIN_CENTER[0], BRAIN_CENTER[1] - 0.1, 0]} renderOrder={-1}>
       <planeGeometry args={[4.6, 4.2]} />
       <shaderMaterial
+        ref={mat}
         vertexShader={glowVert}
         fragmentShader={glowFrag}
         transparent
@@ -185,16 +193,20 @@ function Membrane({ life, tint }) {
     () => ({ uColor: { value: new THREE.Color('#ffb06e') }, uStrength: { value: 0 }, uTime: { value: 0 } }),
     [],
   );
+  const mat = useRef();
   useFrame(({ clock }, dt) => {
+    const u = mat.current?.uniforms;
+    if (!u) return;
     target.set(tint);
-    uniforms.uColor.value.lerp(target, Math.min(1, dt * 4));
-    uniforms.uStrength.value = life.current.membrane * 0.9;
-    uniforms.uTime.value = clock.elapsedTime;
+    u.uColor.value.lerp(target, Math.min(1, dt * 4));
+    u.uStrength.value = life.current.membrane * 0.9;
+    u.uTime.value = clock.elapsedTime;
   });
   return (
     <mesh position={[0, -0.15, -0.1]} scale={[1.55, 2.35, 1.45]}>
       <sphereGeometry args={[1, 48, 32]} />
       <shaderMaterial
+        ref={mat}
         vertexShader={membraneVert}
         fragmentShader={membraneFrag}
         transparent
@@ -261,6 +273,7 @@ const NERVE_POINTS = 150;
 function Branch({ branch, order, leaving, focus, life, onGone }) {
   const { seat, label, kind, working } = branch;
   const surface = useRef();
+  const mat = useRef();
   const beads = useRef([]);
   const state = useRef({ progress: 0, wait: order * CASCADE_MS, gone: false });
   const geom = useMemo(() => {
@@ -308,8 +321,11 @@ function Branch({ branch, order, leaving, focus, life, onGone }) {
     }
     const p = leaving ? st.progress : ease(st.progress);
     geom.setDrawRange(0, Math.round(p * NERVE_POINTS));
-    uniforms.uTime.value = clock.elapsedTime;
-    uniforms.uHold.value = life.current.hold;
+    const u = mat.current?.uniforms;
+    if (u) {
+      u.uTime.value = clock.elapsedTime;
+      u.uHold.value = life.current.hold;
+    }
     if (surface.current) {
       const o = THREE.MathUtils.smoothstep(p, 0.72, 1);
       surface.current.style.opacity = String(o);
@@ -331,6 +347,7 @@ function Branch({ branch, order, leaving, focus, life, onGone }) {
     <group>
       <points geometry={geom}>
         <shaderMaterial
+          ref={mat}
           vertexShader={fieldVert}
           fragmentShader={fieldFrag}
           transparent
@@ -496,7 +513,7 @@ export default function Being3D({ scene, arrivalKey, selected, onSelect }) {
         <Scene scene={scene} arrivalKey={arrivalKey} selected={selected} onSelect={onSelect} dragging={dragging} />
         <OrbitControls
           makeDefault
-          target={[0.35, -0.35, 0]}
+          target={[0.6, -0.35, 0]}
           enableZoom={false}
           enablePan={false}
           minPolarAngle={Math.PI * 0.32}

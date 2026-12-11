@@ -207,10 +207,10 @@ export const toHex = (c) =>
    and hangs with a slight downward sag, like a root, to where the surface
    materialises. Endpoints fan out so surfaces never stack on each other. */
 const BRANCH_END = {
-  1: [1.45, 0.72, 0.4],
-  2: [1.72, 0.06, 0.5],
-  4: [1.6, -0.66, 0.45],
-  5: [1.38, -1.34, 0.4],
+  1: [1.2, 0.72, 0.4],
+  2: [1.45, 0.06, 0.5],
+  4: [1.35, -0.66, 0.45],
+  5: [1.15, -1.34, 0.4],
 };
 export const branchEnd = (seat) => BRANCH_END[seat] || [1.5, spineAt(SEAT_T[seat])[1], 0.4];
 export function branchPoint(seat, t) {
